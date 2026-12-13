@@ -43,47 +43,28 @@
     line-height: 1.5;
   }
 
-  .app {
-    max-width: 1460px;
-    margin: 0 auto;
-    padding: 16px 18px 40px;
-  }
+  .app { max-width: 1460px; margin: 0 auto; padding: 16px 18px 40px; }
 
   header.topbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 14px;
   }
   .brand { display: flex; align-items: center; gap: 12px; }
   .brand-icon {
     width: 42px; height: 42px; border-radius: 12px;
     background: linear-gradient(135deg, #f7c74f 0%, #e58519 100%);
     display: grid; place-items: center;
-    box-shadow: 0 4px 12px rgba(229, 133, 25, 0.28);
-    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(229, 133, 25, 0.28); flex-shrink: 0;
   }
   .brand h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
   .brand .subtitle { font-size: 12.5px; color: var(--text-muted); margin-top: 1px; }
   .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
   .btn {
-    appearance: none;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--text);
-    padding: 7px 13px;
-    border-radius: 9px;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.15s ease;
-    white-space: nowrap;
+    appearance: none; border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--text); padding: 7px 13px; border-radius: 9px; font-size: 13px; font-weight: 500;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.15s ease; white-space: nowrap;
   }
   .btn:hover { background: var(--surface-soft); border-color: #bcb3a2; }
   .btn:active { transform: translateY(1px); }
@@ -94,54 +75,31 @@
   .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
 
   .strip-bar {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 10px 14px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow-card);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 10px 14px; margin-bottom: 14px; box-shadow: var(--shadow-card);
+    display: flex; flex-direction: column; gap: 8px;
   }
   .strip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .strip-label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-right: 4px; min-width: 72px; }
   .chip {
-    border: 1px solid var(--border);
-    background: var(--surface-soft);
-    color: var(--text);
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    cursor: pointer;
-    transition: all 0.15s ease;
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; cursor: pointer; transition: all 0.15s ease;
   }
   .chip:hover { border-color: var(--sun); color: var(--sun); }
   .chip.active { background: var(--sun-soft); border-color: var(--sun); color: #a85e06; font-weight: 600; }
   .chip.sky.active { background: var(--sky-soft); border-color: var(--sky); color: #1f4f7a; }
 
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 14px;
-  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
   .kpi-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 12px 15px;
-    box-shadow: var(--shadow-card);
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 15px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 3px;
   }
   .kpi-label { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .kpi-val { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text); line-height: 1.25; }
   .kpi-sub { font-size: 11.5px; color: var(--text-muted); line-height: 1.38; }
   .badge {
-    display: inline-flex; align-items: center; gap: 4px;
-    padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px;
+    border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap;
   }
   .badge-ok { background: var(--ok-soft); color: var(--ok); }
   .badge-warn { background: var(--warn-soft); color: var(--warn); }
@@ -149,17 +107,10 @@
   .badge-sun { background: var(--sun-soft); color: #a85e06; }
   .badge-shed { background: var(--shed-soft); color: #364e66; }
 
-  /* Time + Quick Shed E-W Bar */
   .time-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 12px 16px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow-card);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 16px; margin-bottom: 14px; box-shadow: var(--shadow-card);
+    display: flex; flex-direction: column; gap: 10px;
   }
   .time-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .time-readout { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -170,68 +121,39 @@
   .time-marks { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-light); font-variant-numeric: tabular-nums; margin-top: 2px; }
 
   .quick-ew-bar {
-    background: #f3f6fa;
-    border: 1px solid #d5e0ec;
-    border-radius: 10px;
-    padding: 9px 13px;
-    display: grid;
-    grid-template-columns: auto minmax(180px, 1fr) auto;
-    align-items: center;
-    gap: 12px;
+    background: #f3f6fa; border: 1px solid #d5e0ec; border-radius: 10px; padding: 9px 13px;
+    display: grid; grid-template-columns: auto minmax(180px, 1fr) auto; align-items: center; gap: 12px;
   }
-  .quick-ew-label {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #274058;
-    white-space: nowrap;
-  }
+  .quick-ew-label { font-size: 12.5px; font-weight: 700; color: #274058; white-space: nowrap; }
   .quick-ew-slider-wrap { display: flex; flex-direction: column; gap: 2px; }
   .quick-ew-slider-wrap input[type="range"] { width: 100%; accent-color: var(--shed); cursor: pointer; margin: 0; }
   .quick-ew-ticks { display: flex; justify-content: space-between; font-size: 10.5px; color: #5b6d80; }
   .quick-ew-btns { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
-  .main-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 375px;
-    gap: 14px;
-    align-items: start;
-  }
+  .main-grid { display: grid; grid-template-columns: minmax(0, 1fr) 375px; gap: 14px; align-items: start; }
   .visual-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-card);
-    overflow: hidden;
-  }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); overflow: hidden; }
   .card-head {
-    padding: 11px 15px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    padding: 11px 15px; border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     background: var(--surface-soft);
   }
   .card-title { font-size: 14px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 7px; }
   .card-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .canvas-box { position: relative; width: 100%; background: #fcfbf8; }
   canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-  .canvas-3d { height: 450px; cursor: grab; }
+  .canvas-3d { height: 460px; cursor: grab; }
   .canvas-3d:active { cursor: grabbing; }
-  .sub-views { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .sub-views { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 14px; }
   .canvas-plan { height: 390px; }
   .canvas-section { height: 390px; }
   .canvas-chart { height: 210px; cursor: crosshair; }
 
   .hint-pill {
     position: absolute; left: 12px; bottom: 10px;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(28, 34, 43, 0.1);
-    padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: var(--text-muted);
-    pointer-events: none;
+    background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(6px);
+    border: 1px solid rgba(28, 34, 43, 0.1); padding: 4px 10px; border-radius: 999px;
+    font-size: 11.5px; color: var(--text-muted); pointer-events: none;
   }
   .hover-tip {
     position: absolute; display: none; pointer-events: none;
@@ -241,10 +163,7 @@
   }
 
   .controls-col { display: flex; flex-direction: column; gap: 12px; }
-  .ctrl-section {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); box-shadow: var(--shadow-card); overflow: hidden;
-  }
+  .ctrl-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); overflow: hidden; }
   .ctrl-head {
     padding: 11px 14px; background: var(--surface-soft); border-bottom: 1px solid var(--border);
     font-size: 13.5px; font-weight: 700; display: flex; align-items: center; justify-content: space-between;
@@ -310,14 +229,14 @@
   }
   @media (max-width: 820px) {
     .quick-ew-bar { grid-template-columns: 1fr; gap: 8px; }
+    .sub-views { grid-template-columns: 1fr; }
   }
   @media (max-width: 780px) {
     .app { padding: 12px 12px 32px; }
     .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
     .kpi-val { font-size: 19px; }
-    .sub-views { grid-template-columns: 1fr; }
     .controls-col { grid-template-columns: 1fr; }
-    .canvas-3d { height: 340px; }
+    .canvas-3d { height: 350px; }
     .canvas-plan, .canvas-section { height: 350px; }
     .brand h1 { font-size: 17px; }
   }
@@ -335,7 +254,7 @@
       </div>
       <div>
         <h1>北京冬日采光与室内阴影进深模拟器</h1>
-        <div class="subtitle">北京真实经纬度 (39.90°N, 116.41°E) · 3.5m落地窗 + 5m间距 + 2×4×2m铁皮储物间三维投影</div>
+        <div class="subtitle">南北同宽三开间 (西卧 + 宽横厅 + 东卧 · 全落地窗) · 横厅沙发南北纵放朝西看电视 · 屋顶 2×4×2m 铁皮盒</div>
       </div>
     </div>
     <div class="top-actions">
@@ -347,10 +266,10 @@
   <section class="strip-bar">
     <div class="strip-row">
       <span class="strip-label">快捷场景</span>
-      <button class="chip sky" data-preset="courtyardShed">默认: 5m间距 · 3.5m落地窗 + 2×4m铁皮间(正对)</button>
-      <button class="chip sky" data-preset="shedEast">试算: 铁皮间偏东 8m (测上午)</button>
-      <button class="chip sky" data-preset="shedWest">试算: 铁皮间偏西 8m (测下午)</button>
-      <button class="chip sky" data-preset="shedCloser">试算: 铁皮间前移至退 2m</button>
+      <button class="chip sky" data-preset="courtyardShed">默认: 南北同宽13m · 5m距 · 铁皮盒居中(0m)</button>
+      <button class="chip sky" data-preset="shedEast">铁皮盒偏东 4.5m (东卧南侧)</button>
+      <button class="chip sky" data-preset="shedWest">铁皮盒偏西 4.5m (西卧南侧)</button>
+      <button class="chip sky" data-preset="shedCloser">铁皮盒前移至退 2m</button>
       <button class="chip sky" data-preset="courtyardNoShed">对照: 无铁皮储物间</button>
     </div>
     <div class="strip-row">
@@ -367,9 +286,9 @@
 
   <section class="kpi-grid">
     <div class="kpi-card">
-      <div class="kpi-label"><span>室内光照最大进深</span><span id="kpiDepthBadge" class="badge badge-sun">直射中</span></div>
+      <div class="kpi-label"><span>横厅光照最大进深</span><span id="kpiDepthBadge" class="badge badge-sun">直射中</span></div>
       <div class="kpi-val" id="kpiDepth">--</div>
-      <div class="kpi-sub" id="kpiDepthSub">近窗阴影 -- · 光斑面积 --</div>
+      <div class="kpi-sub" id="kpiDepthSub">近窗阴影 -- · 横厅光斑 --</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label"><span>太阳高度角 / 方位角</span><span id="kpiSolarNoon" class="badge badge-sun">正午 --</span></div>
@@ -379,12 +298,12 @@
     <div class="kpi-card">
       <div class="kpi-label"><span>当日有效日照时长</span><span id="kpiGbBadge" class="badge badge-ok">达标</span></div>
       <div class="kpi-val" id="kpiDailyHours">--</div>
-      <div class="kpi-sub" id="kpiDailySub">0.9m满窗 -- · 当日最大进深 --</div>
+      <div class="kpi-sub" id="kpiDailySub">横厅满窗 -- · 沙发区/电视墙状态 --</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label"><span>南房 & 铁皮储物间遮挡</span><span id="kpiBlockBadge" class="badge badge-shed">分析中</span></div>
+      <div class="kpi-label"><span>铁皮盒对三间房遮挡</span><span id="kpiBlockBadge" class="badge badge-shed">分析中</span></div>
       <div class="kpi-val" id="kpiShedImpact">--</div>
-      <div class="kpi-sub" id="kpiBlockSub">南墙阴影高 -- · 储物间临界角 --</div>
+      <div class="kpi-sub" id="kpiBlockSub">西卧 / 横厅 / 东卧 分间影响 --</div>
     </div>
   </section>
 
@@ -397,7 +316,7 @@
       <div class="time-controls">
         <button class="btn btn-sun btn-sm" id="btnPlay">▶ 播放全天光影</button>
         <button class="btn btn-sm" id="btnNoon">跳至真太阳正午</button>
-        <button class="btn btn-sm" id="btnCompareShed">快速开关铁皮间对照</button>
+        <button class="btn btn-sm" id="btnCompareShed">快速开关铁皮盒对照</button>
         <select id="playSpeed" class="btn btn-sm" style="padding:4px 8px;">
           <option value="1">1x 速度</option>
           <option value="2.5" selected>2.5x 速度</option>
@@ -411,21 +330,20 @@
         <span>05:30</span><span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span><span>16:00</span><span>19:00</span>
       </div>
     </div>
-    <!-- Prominent East-West Tin Shed Position Control -->
     <div class="quick-ew-bar">
-      <div class="quick-ew-label">📦 铁皮盒子东西位置：<span id="valQuickShedOffset" style="color:#c43c3c;">0.0 m (正南正对)</span></div>
+      <div class="quick-ew-label">📦 铁皮盒子东西位置：<span id="valQuickShedOffset" style="color:#c43c3c;">0.0 m (正中)</span></div>
       <div class="quick-ew-slider-wrap">
-        <input type="range" id="inpQuickShedOffset" min="-15" max="15" step="0.5" value="0" />
+        <input type="range" id="inpQuickShedOffset" min="-10" max="10" step="0.5" value="0" />
         <div class="quick-ew-ticks">
-          <span>← 偏西 15m</span><span>偏西 8m</span><span>0m 正对</span><span>偏东 8m</span><span>偏东 15m →</span>
+          <span>← 偏西 10m</span><span>西卧正南 (-4.5m)</span><span>0m 横厅正中</span><span>东卧正南 (+4.5m)</span><span>偏东 10m →</span>
         </div>
       </div>
       <div class="quick-ew-btns">
-        <button class="mini-chip" data-ew="-8">偏西8m</button>
-        <button class="mini-chip" data-ew="-4">偏西4m</button>
-        <button class="mini-chip" data-ew="0">正对0m</button>
-        <button class="mini-chip" data-ew="4">偏东4m</button>
-        <button class="mini-chip" data-ew="8">偏东8m</button>
+        <button class="mini-chip" data-ew="-5.5">西沿-5.5m</button>
+        <button class="mini-chip" data-ew="-4.5">西卧-4.5m</button>
+        <button class="mini-chip" data-ew="0">居中0m</button>
+        <button class="mini-chip" data-ew="4.5">东卧+4.5m</button>
+        <button class="mini-chip" data-ew="5.5">东沿+5.5m</button>
       </div>
     </div>
   </section>
@@ -434,27 +352,27 @@
     <div class="visual-col">
       <div class="card">
         <div class="card-head">
-          <div class="card-title">🏠 3D 室内采光与南侧建筑全景 (自动居中 · 含关键尺寸标注)</div>
+          <div class="card-title">🏠 3D 南北同宽三开间全景 (西卧 + 宽横厅沙发/电视 + 东卧 + 屋顶铁皮盒)</div>
           <div class="card-tools">
             <button class="btn btn-sm" id="btnToggleDims">尺寸标注: 开</button>
-            <button class="btn btn-sm" id="btnToggleExt">南房/铁皮间: 开</button>
+            <button class="btn btn-sm" id="btnToggleExt">南房/铁皮盒: 开</button>
             <button class="btn btn-sm" id="btnToggleBeams">光线体积: 开</button>
-            <button class="btn btn-sm" id="btnToggleFurn">参考家具: 开</button>
+            <button class="btn btn-sm" id="btnToggleFurn">家具(沙发/电视/床): 开</button>
             <button class="btn btn-sm" id="btnResetCam">重置居中视角</button>
           </div>
         </div>
         <div class="canvas-box canvas-3d">
           <canvas id="canvas3d"></canvas>
-          <div class="hint-pill">拖拽旋转视角 · 滚轮缩放 · 地板网格 1m × 1m · 自动居中防裁切</div>
+          <div class="hint-pill">拖拽旋转视角 · 滚轮缩放 · 地板网格 1m×1m · 中间横厅沙发南北纵放朝西看电视</div>
         </div>
       </div>
 
       <div class="sub-views">
         <div class="card">
           <div class="card-head">
-            <div class="card-title">📐 平面图 · 室内进深 & 铁皮盒东西位置</div>
+            <div class="card-title">📐 平面图 · 三开间家具布局 & 铁皮盒1:1东西对齐</div>
             <div class="card-tools">
-              <button class="btn btn-sm" id="btnPlanMode">切换: 室内+东西标尺</button>
+              <button class="btn btn-sm" id="btnPlanMode">切换: 三开间+东西标尺</button>
               <button class="btn btn-sm" id="btnToggleHeat">热力: 开</button>
             </div>
           </div>
@@ -463,9 +381,10 @@
             <div class="hover-tip" id="planTip"></div>
           </div>
           <div class="legend-bar">
-            <span class="leg-item"><i class="leg-dot" style="background:#f5b93a;border:1px solid #d47b08;"></i>当前阳光直射区</span>
-            <span class="leg-item"><i class="leg-dot" style="background:#4a637c;"></i>铁皮盒 (2×4m)</span>
-            <span class="leg-item"><i class="leg-dot" style="background:linear-gradient(90deg,#e9edf2,#fde49c,#f28e2b);"></i>全天累计时长</span>
+            <span class="leg-item"><i class="leg-dot" style="background:#f5b93a;border:1px solid #d47b08;"></i>当前阳光直射</span>
+            <span class="leg-item"><i class="leg-dot" style="background:#6c7d91;"></i>沙发(南北向朝西)/床</span>
+            <span class="leg-item"><i class="leg-dot" style="background:#1c222b;"></i>西墙电视</span>
+            <span class="leg-item"><i class="leg-dot" style="background:#4a637c;"></i>铁皮盒(2×4m)</span>
           </div>
         </div>
 
@@ -481,15 +400,15 @@
           </div>
           <div class="legend-bar">
             <span class="leg-item"><i class="leg-dot" style="background:#f5b93a;"></i>南房檐口视线</span>
-            <span class="leg-item"><i class="leg-dot" style="background:#c43c3c;"></i>铁皮间视线/额外遮挡</span>
-            <span class="leg-item"><i class="leg-dot" style="background:#5d738a;"></i>铁皮间 (深4×高2m)</span>
+            <span class="leg-item"><i class="leg-dot" style="background:#c43c3c;"></i>铁皮盒视线/额外遮挡</span>
+            <span class="leg-item"><i class="leg-dot" style="background:#5d738a;"></i>铁皮盒 (深4×高2m)</span>
           </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-head">
-          <div class="card-title">📈 全天室内光照进深曲线 & 储物间对比 (点击/拖动跳转时间)</div>
+          <div class="card-title">📈 全天横厅光照进深曲线 & 铁皮盒遮挡时段 (点击/拖动跳转时间)</div>
           <div class="card-tools">
             <span id="chartSummary" style="font-size:12px;color:var(--text-muted);"></span>
           </div>
@@ -513,15 +432,24 @@
         <div class="ctrl-body" id="frontControls">
           <div class="field">
             <div class="field-row"><label>间距 (本房南墙至南房北沿)</label><span class="field-val" id="valFrontDist">5.0 m</span></div>
-            <input type="range" id="inpFrontDist" min="1" max="60" step="0.5" value="5" />
+            <input type="range" id="inpFrontDist" min="1" max="40" step="0.5" value="5" />
           </div>
           <div class="field">
             <div class="field-row"><label>南侧建筑屋顶高度</label><span class="field-val" id="valFrontHeight">3.5 m</span></div>
-            <input type="range" id="inpFrontHeight" min="2" max="50" step="0.1" value="3.5" />
+            <input type="range" id="inpFrontHeight" min="2" max="30" step="0.1" value="3.5" />
           </div>
           <div class="field">
-            <div class="field-row"><label>南侧建筑面宽 (东西长)</label><span class="field-val" id="valFrontWidth">18 m</span></div>
-            <input type="range" id="inpFrontWidth" min="4" max="80" step="1" value="18" />
+            <div class="field-row">
+              <label>南北房屋同宽 (自动同步总宽)</label>
+              <label class="switch" style="transform:scale(0.85);">
+                <input type="checkbox" id="chkSameWidth" checked />
+                <span class="slider-sw"></span>
+              </label>
+            </div>
+          </div>
+          <div class="field" id="frontWidthWrap">
+            <div class="field-row"><label>南侧建筑总宽 (东西长)</label><span class="field-val" id="valFrontWidth">13.0 m</span></div>
+            <input type="range" id="inpFrontWidth" min="6" max="30" step="0.5" value="13.0" />
           </div>
 
           <div class="sub-panel">
@@ -534,8 +462,8 @@
             </div>
             <div id="shedControls" style="display:flex;flex-direction:column;gap:9px;">
               <div class="field">
-                <div class="field-row"><label>东西位置 (偏西- / 偏东+)</label><span class="field-val" id="valShedOffset">0.0 m (正对本窗)</span></div>
-                <input type="range" id="inpShedOffset" min="-15" max="15" step="0.5" value="0" />
+                <div class="field-row"><label>东西位置 (偏西- / 偏东+)</label><span class="field-val" id="valShedOffset">0.0 m (正中)</span></div>
+                <input type="range" id="inpShedOffset" min="-10" max="10" step="0.5" value="0" />
               </div>
               <div class="field">
                 <div class="field-row"><label>储物间高度 (屋顶以上)</label><span class="field-val" id="valShedHeight">2.0 m (总高 5.5m)</span></div>
@@ -543,68 +471,63 @@
               </div>
               <div class="field">
                 <div class="field-row"><label>北沿距南房北沿 (退台)</label><span class="field-val" id="valShedSetback">5.0 m (距本房 10.0m)</span></div>
-                <input type="range" id="inpShedSetback" min="0" max="20" step="0.2" value="5.0" />
+                <input type="range" id="inpShedSetback" min="0" max="15" step="0.2" value="5.0" />
               </div>
               <div class="field">
                 <div class="field-row"><label>储物间面宽 (东西宽)</label><span class="field-val" id="valShedWidth">2.0 m</span></div>
-                <input type="range" id="inpShedWidth" min="0.5" max="30" step="0.5" value="2.0" />
+                <input type="range" id="inpShedWidth" min="0.5" max="15" step="0.5" value="2.0" />
               </div>
               <div class="field">
                 <div class="field-row"><label>储物间进深 (南北深)</label><span class="field-val" id="valShedDepth">4.0 m</span></div>
-                <input type="range" id="inpShedDepth" min="1.0" max="15" step="0.5" value="4.0" />
+                <input type="range" id="inpShedDepth" min="1.0" max="12" step="0.5" value="4.0" />
               </div>
             </div>
-          </div>
-
-          <div class="field">
-            <div class="field-row"><label>自家楼层 (1层=地面平房)</label><span class="field-val" id="valMyFloor">1 层 (底高 0.0m)</span></div>
-            <input type="range" id="inpMyFloor" min="1" max="20" step="1" value="1" />
           </div>
         </div>
       </div>
 
-      <!-- Room & Window -->
+      <!-- North House 3-Bay Layout -->
       <div class="ctrl-section">
-        <div class="ctrl-head"><span>🪟 自家房间与大落地窗参数</span></div>
+        <div class="ctrl-head"><span>🪟 北房三开间与大落地窗尺寸</span></div>
         <div class="ctrl-body">
           <div class="field">
-            <div class="field-row"><label>窗户朝向角</label><span class="field-val" id="valFacing">180° (正南)</span></div>
-            <input type="range" id="inpFacing" min="90" max="270" step="1" value="180" />
+            <div class="field-row"><label>房屋朝向角</label><span class="field-val" id="valFacing">180° (正南)</span></div>
+            <input type="range" id="inpFacing" min="110" max="250" step="1" value="180" />
             <div class="quick-angles">
-              <button class="mini-chip" data-angle="135">东南135°</button>
+              <button class="mini-chip" data-angle="150">南偏东30°</button>
               <button class="mini-chip" data-angle="165">南偏东15°</button>
               <button class="mini-chip" data-angle="180">正南180°</button>
               <button class="mini-chip" data-angle="195">南偏西15°</button>
-              <button class="mini-chip" data-angle="225">西南225°</button>
+              <button class="mini-chip" data-angle="210">南偏西30°</button>
             </div>
           </div>
           <div class="field">
-            <div class="field-row"><label>房间开间 (面宽 W)</label><span class="field-val" id="valRoomW">4.5 m</span></div>
-            <input type="range" id="inpRoomW" min="2.4" max="8.0" step="0.1" value="4.5" />
+            <div class="field-row"><label>北房总面宽 (三开间合计)</label><span class="field-val" id="valHouseW">13.0 m</span></div>
+            <input type="range" id="inpHouseW" min="8.0" max="22.0" step="0.2" value="13.0" />
           </div>
           <div class="field">
-            <div class="field-row"><label>房间进深 (纵深 D)</label><span class="field-val" id="valRoomD">6.0 m</span></div>
-            <input type="range" id="inpRoomD" min="3.0" max="10.0" step="0.1" value="6.0" />
+            <div class="field-row"><label>中间宽横厅面宽</label><span class="field-val" id="valLivingW">5.8 m (左右卧各 3.6m)</span></div>
+            <input type="range" id="inpLivingW" min="3.6" max="10.0" step="0.2" value="5.8" />
+          </div>
+          <div class="field">
+            <div class="field-row"><label>室内进深 (南北深 D)</label><span class="field-val" id="valRoomD">6.0 m</span></div>
+            <input type="range" id="inpRoomD" min="3.5" max="9.5" step="0.1" value="6.0" />
           </div>
           <div class="field">
             <div class="field-row"><label>本房高度 (与南房同 3.5m)</label><span class="field-val" id="valRoomH">3.50 m</span></div>
-            <input type="range" id="inpRoomH" min="2.4" max="4.5" step="0.05" value="3.5" />
+            <input type="range" id="inpRoomH" min="2.6" max="4.5" step="0.05" value="3.5" />
           </div>
           <div class="field">
-            <div class="field-row"><label>大落地窗宽度</label><span class="field-val" id="valWinW">3.9 m</span></div>
-            <input type="range" id="inpWinW" min="0.8" max="7.8" step="0.1" value="3.9" />
+            <div class="field-row"><label>落地窗窗台高</label><span class="field-val" id="valWinSill">0.10 m (大落地窗)</span></div>
+            <input type="range" id="inpWinSill" min="0" max="1.2" step="0.05" value="0.10" />
           </div>
           <div class="field">
-            <div class="field-row"><label>窗台高度 (落地窗≈0.1m)</label><span class="field-val" id="valWinSill">0.10 m (大落地窗)</span></div>
-            <input type="range" id="inpWinSill" min="0" max="1.4" step="0.05" value="0.10" />
-          </div>
-          <div class="field">
-            <div class="field-row"><label>窗顶高度</label><span class="field-val" id="valWinTop">3.15 m</span></div>
-            <input type="range" id="inpWinTop" min="1.5" max="4.3" step="0.05" value="3.15" />
+            <div class="field-row"><label>落地窗窗顶高</label><span class="field-val" id="valWinTop">3.15 m</span></div>
+            <input type="range" id="inpWinTop" min="1.8" max="4.2" step="0.05" value="3.15" />
           </div>
           <div class="field">
             <div class="field-row"><label>外墙厚 / 屋檐挑出</label><span class="field-val" id="valOverhang">0.30 m</span></div>
-            <input type="range" id="inpOverhang" min="0" max="2.5" step="0.05" value="0.30" />
+            <input type="range" id="inpOverhang" min="0" max="2.2" step="0.05" value="0.30" />
           </div>
         </div>
       </div>
@@ -651,65 +574,69 @@
     lat: 39.9042,
     lon: 116.4074,
     facing: 180,
-    roomW: 4.5,
-    roomD: 6.0,
-    roomH: 3.5,       // 本房与南房同 3.5m 高
-    winW: 3.9,        // 大落地窗
-    winSill: 0.10,
+    houseW: 13.0,      // 北房总宽 13.0m (= 西卧3.6m + 横厅5.8m + 东卧3.6m)
+    livingW: 5.8,      // 中间宽横厅面宽 5.8m
+    roomD: 6.0,        // 室内进深 6.0m
+    roomH: 3.5,        // 北房高 3.5m
+    winSill: 0.10,     // 几乎全落地窗
     winTop: 3.15,
     overhang: 0.30,
-    myFloor: 1,
-    storyH: 3.5,
     frontEnabled: true,
-    frontDist: 5.0,       // 默认间距 5m
-    frontHeight: 3.5,     // 南侧建筑屋顶高度 3.5m
-    frontWidth: 18,
+    sameWidth: true,   // 南北房屋同宽
+    frontDist: 5.0,    // 默认间距 5.0m
+    frontHeight: 3.5,  // 南房高 3.5m
+    frontWidth: 13.0,  // 南房同宽 13.0m
     frontOffset: 0,
-    shedEnabled: true,    // 屋顶铁皮储物间
-    shedHeight: 2.0,      // 高 2m (总高 5.5m)
-    shedSetback: 5.0,     // 北沿距南房北沿 5m (距本房 10m)
-    shedWidth: 2.0,       // 宽 2m
-    shedDepth: 4.0,       // 深 4m
-    shedOffset: 0,        // 东西位置 (-偏西, +偏东)
+    shedEnabled: true,
+    shedHeight: 2.0,   // 铁皮储物间高 2.0m (总高 5.5m)
+    shedSetback: 5.0,  // 北沿距南房北沿 5.0m
+    shedWidth: 2.0,    // 宽 2.0m
+    shedDepth: 4.0,    // 深 4.0m
+    shedOffset: 0,     // 东西位置 (-偏西, +偏东)
     showDims: true,
     showExt: true,
     showBeams: true,
     showFurn: true,
     showHeat: true,
-    planMode: 'room',     // 'room' | 'site'
+    planMode: 'room',  // 'room' | 'site'
     sectionMode: 'both'
   };
 
   const PRESETS = {
     courtyardShed: {
-      myFloor: 1, frontEnabled: true, frontDist: 5.0, frontHeight: 3.5, frontWidth: 18, frontOffset: 0,
-      shedEnabled: true, shedHeight: 2.0, shedSetback: 5.0, shedWidth: 2.0, shedDepth: 4.0, shedOffset: 0,
-      facing: 180, roomW: 4.5, roomD: 6.0, roomH: 3.5, winW: 3.9, winSill: 0.10, winTop: 3.15, overhang: 0.30
+      frontEnabled: true, sameWidth: true, houseW: 13.0, livingW: 5.8, roomD: 6.0, roomH: 3.5,
+      winSill: 0.10, winTop: 3.15, overhang: 0.30,
+      frontDist: 5.0, frontHeight: 3.5, frontWidth: 13.0,
+      shedEnabled: true, shedHeight: 2.0, shedSetback: 5.0, shedWidth: 2.0, shedDepth: 4.0, shedOffset: 0
     },
     shedEast: {
-      myFloor: 1, frontEnabled: true, frontDist: 5.0, frontHeight: 3.5, frontWidth: 18, frontOffset: 0,
-      shedEnabled: true, shedHeight: 2.0, shedSetback: 5.0, shedWidth: 2.0, shedDepth: 4.0, shedOffset: 8.0,
-      facing: 180, roomW: 4.5, roomD: 6.0, roomH: 3.5, winW: 3.9, winSill: 0.10, winTop: 3.15, overhang: 0.30
+      frontEnabled: true, sameWidth: true, houseW: 13.0, livingW: 5.8, roomD: 6.0, roomH: 3.5,
+      winSill: 0.10, winTop: 3.15, overhang: 0.30,
+      frontDist: 5.0, frontHeight: 3.5, frontWidth: 13.0,
+      shedEnabled: true, shedHeight: 2.0, shedSetback: 5.0, shedWidth: 2.0, shedDepth: 4.0, shedOffset: 4.5
     },
     shedWest: {
-      myFloor: 1, frontEnabled: true, frontDist: 5.0, frontHeight: 3.5, frontWidth: 18, frontOffset: 0,
-      shedEnabled: true, shedHeight: 2.0, shedSetback: 5.0, shedWidth: 2.0, shedDepth: 4.0, shedOffset: -8.0,
-      facing: 180, roomW: 4.5, roomD: 6.0, roomH: 3.5, winW: 3.9, winSill: 0.10, winTop: 3.15, overhang: 0.30
+      frontEnabled: true, sameWidth: true, houseW: 13.0, livingW: 5.8, roomD: 6.0, roomH: 3.5,
+      winSill: 0.10, winTop: 3.15, overhang: 0.30,
+      frontDist: 5.0, frontHeight: 3.5, frontWidth: 13.0,
+      shedEnabled: true, shedHeight: 2.0, shedSetback: 5.0, shedWidth: 2.0, shedDepth: 4.0, shedOffset: -4.5
     },
     shedCloser: {
-      myFloor: 1, frontEnabled: true, frontDist: 5.0, frontHeight: 3.5, frontWidth: 18, frontOffset: 0,
-      shedEnabled: true, shedHeight: 2.0, shedSetback: 2.0, shedWidth: 2.0, shedDepth: 4.0, shedOffset: 0,
-      facing: 180, roomW: 4.5, roomD: 6.0, roomH: 3.5, winW: 3.9, winSill: 0.10, winTop: 3.15, overhang: 0.30
+      frontEnabled: true, sameWidth: true, houseW: 13.0, livingW: 5.8, roomD: 6.0, roomH: 3.5,
+      winSill: 0.10, winTop: 3.15, overhang: 0.30,
+      frontDist: 5.0, frontHeight: 3.5, frontWidth: 13.0,
+      shedEnabled: true, shedHeight: 2.0, shedSetback: 2.0, shedWidth: 2.0, shedDepth: 4.0, shedOffset: 0
     },
     courtyardNoShed: {
-      myFloor: 1, frontEnabled: true, frontDist: 5.0, frontHeight: 3.5, frontWidth: 18, frontOffset: 0,
-      shedEnabled: false, shedHeight: 2.0, shedSetback: 5.0, shedWidth: 2.0, shedDepth: 4.0, shedOffset: 0,
-      facing: 180, roomW: 4.5, roomD: 6.0, roomH: 3.5, winW: 3.9, winSill: 0.10, winTop: 3.15, overhang: 0.30
+      frontEnabled: true, sameWidth: true, houseW: 13.0, livingW: 5.8, roomD: 6.0, roomH: 3.5,
+      winSill: 0.10, winTop: 3.15, overhang: 0.30,
+      frontDist: 5.0, frontHeight: 3.5, frontWidth: 13.0,
+      shedEnabled: false, shedHeight: 2.0, shedSetback: 5.0, shedWidth: 2.0, shedDepth: 4.0, shedOffset: 0
     }
   };
 
   let state = { ...DEFAULT_STATE };
-  let cam = { yaw: -38 * DEG, pitch: 28 * DEG, zoom: 1.0 };
+  let cam = { yaw: -32 * DEG, pitch: 28 * DEG, zoom: 1.0 };
   let playing = false;
   let lastFrameTs = 0;
 
@@ -717,6 +644,26 @@
   let dailySamples = [];
   let dailyStats = null;
   let floorHeatGrid = null;
+
+  // ===================== 3-BAY LAYOUT HELPER =====================
+  function getBays(st) {
+    const W = st.houseW;
+    const livW = Math.min(Math.max(3.2, st.livingW), W - 4.4);
+    const bedW = (W - livW) / 2;
+    const halfW = W / 2;
+    const halfL = livW / 2;
+    const mBed = 0.22; // wall mullion margin on each side of bedroom floor-to-ceiling window
+    const mLiv = 0.28; // wall mullion margin on living room floor-to-ceiling window
+    return [
+      { id: 'west',   name: '西卧室',   x0: -halfW, x1: -halfL, wx0: -halfW + mBed, wx1: -halfL - mBed },
+      { id: 'living', name: '中间横厅', x0: -halfL, x1:  halfL, wx0: -halfL + mLiv, wx1:  halfL - mLiv },
+      { id: 'east',   name: '东卧室',   x0:  halfL, x1:  halfW, wx0:  halfL + mBed, wx1:  halfW - mBed }
+    ];
+  }
+
+  function getEffFrontWidth(st) {
+    return st.sameWidth ? st.houseW : st.frontWidth;
+  }
 
   // ===================== SOLAR ASTRONOMY (NOAA) =====================
   function dayOfYear(dateStr) {
@@ -738,20 +685,12 @@
     const gamma = (2 * Math.PI / daysInYear) * (doy - 1 + (hour - 12) / 24);
 
     const eot = 229.18 * (
-      0.000075
-      + 0.001868 * Math.cos(gamma)
-      - 0.032077 * Math.sin(gamma)
-      - 0.014615 * Math.cos(2 * gamma)
-      - 0.040849 * Math.sin(2 * gamma)
+      0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma)
+      - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma)
     );
-
-    const decl = 0.006918
-      - 0.399912 * Math.cos(gamma)
-      + 0.070257 * Math.sin(gamma)
-      - 0.006758 * Math.cos(2 * gamma)
-      + 0.000907 * Math.sin(2 * gamma)
-      - 0.002697 * Math.cos(3 * gamma)
-      + 0.00148 * Math.sin(3 * gamma);
+    const decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma)
+      - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma)
+      - 0.002697 * Math.cos(3 * gamma) + 0.00148 * Math.sin(3 * gamma);
 
     const timeOffset = eot + 4 * lonDeg - 480;
     const tst = bjMinutes + timeOffset;
@@ -818,38 +757,27 @@
       while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 1e-9) upper.pop();
       upper.push(p);
     }
-    lower.pop();
-    upper.pop();
+    lower.pop(); upper.pop();
     return lower.concat(upper);
   }
 
   function clipHalfPlane(poly, ax, ay, bx, by, keepLeft) {
     if (!poly || poly.length < 3) return [];
     const ex = bx - ax, ey = by - ay;
-    const side = p => {
-      const c = ex * (p[1] - ay) - ey * (p[0] - ax);
-      return keepLeft ? c : -c;
-    };
+    const side = p => { const c = ex * (p[1] - ay) - ey * (p[0] - ax); return keepLeft ? c : -c; };
     const out = [];
-    let prev = poly[poly.length - 1];
-    let prevS = side(prev);
+    let prev = poly[poly.length - 1], prevS = side(prev);
     for (let i = 0; i < poly.length; i++) {
-      const curr = poly[i];
-      const currS = side(curr);
-      const prevIn = prevS >= -1e-9;
-      const currIn = currS >= -1e-9;
+      const curr = poly[i], currS = side(curr);
+      const prevIn = prevS >= -1e-9, currIn = currS >= -1e-9;
       if (currIn) {
-        if (!prevIn) {
-          const t = prevS / (prevS - currS);
-          out.push([prev[0] + t * (curr[0] - prev[0]), prev[1] + t * (curr[1] - prev[1])]);
-        }
+        if (!prevIn) { const t = prevS / (prevS - currS); out.push([prev[0] + t * (curr[0] - prev[0]), prev[1] + t * (curr[1] - prev[1])]); }
         out.push(curr);
       } else if (prevIn) {
         const t = prevS / (prevS - currS);
         out.push([prev[0] + t * (curr[0] - prev[0]), prev[1] + t * (curr[1] - prev[1])]);
       }
-      prev = curr;
-      prevS = currS;
+      prev = curr; prevS = currS;
     }
     return out;
   }
@@ -903,6 +831,9 @@
     return convexHullCCW(pts);
   }
 
+  /**
+   * Evaluate 3-bay house lighting (west bedroom, center living room, east bedroom).
+   */
   function evaluateLighting(st, bjMinutes, overrideShedEnabled = null) {
     const shedOn = overrideShedEnabled !== null ? overrideShedEnabled : st.shedEnabled;
     const sun = computeSun(st.date, bjMinutes, st.lat, st.lon);
@@ -911,183 +842,187 @@
     const sy = sun.sE * (-Math.sin(fw)) + sun.sN * (-Math.cos(fw));
     const sz = sun.sU;
 
-    const winW = Math.min(st.winW, st.roomW - 0.1);
+    const bays = getBays(st);
     const winSill = Math.min(st.winSill, st.winTop - 0.2);
     const winTop = Math.min(st.winTop, st.roomH - 0.05);
-    const wx0 = -winW / 2, wx1 = winW / 2;
-    const rawWinArea = Math.max(0.001, (wx1 - wx0) * (winTop - winSill));
+    const D = st.roomD, H = st.roomH;
+    const fWidth = getEffFrontWidth(st);
 
-    const result = {
-      sun, sx, sy, sz,
+    const out = {
+      sun, sx, sy, sz, bays,
       sunAboveHorizon: sz > 0.004,
       sunFacingWindow: sz > 0.004 && sy < -0.004,
       profileAltDeg: (sz > 0.004 && sy < -0.004) ? Math.atan2(sz, -sy) * RAD : 0,
-      windowPolys: [],
       ovhClipTop: winTop,
       roofShadowPoly: null,
       shedShadowPoly: null,
       roofShadowZ: -999,
       shedShadowZ: -999,
-      shedShadowHitsWinX: false,
-      shedExtraBlock: false,
-      floorPolys: [],
-      backPolys: [],
-      leftPolys: [],
-      rightPolys: [],
-      sunlitWinArea: 0,
-      roofBlockedRatio: 0,
-      shedExtraBlockedRatio: 0,
-      frontBlockedRatio: 0,
-      ovhBlockedRatio: 0,
-      windowCenterLit: false,
-      floorArea: 0,
-      maxDepth: 0,
-      minDepth: 0,
-      sillShadowDepth: 0,
-      hitsBackWall: false,
-      backWallMaxZ: 0
+      bayResults: [],
+      // Living room headline metrics
+      living: null,
+      anyShedExtraBlock: false,
+      totalFloorArea: 0,
+      tvWallLit: false,
+      sofaLit: false
     };
 
-    if (!result.sunFacingWindow) return result;
+    const makeEmptyBay = (b) => ({
+      bay: b, windowPolys: [], floorPolys: [], backPolys: [], leftPolys: [], rightPolys: [],
+      sunlitWinArea: 0, frontBlockedRatio: 0, shedExtraBlockedRatio: 0, shedExtraBlock: false,
+      windowCenterLit: false, floorArea: 0, maxDepth: 0, minDepth: 0, sillShadowDepth: 0, hitsBackWall: false
+    });
+
+    if (!out.sunFacingWindow) {
+      out.bayResults = bays.map(makeEmptyBay);
+      out.living = out.bayResults[1];
+      return out;
+    }
 
     const negSy = -sy;
     const tanProf = sz / negSy;
     const effTop = Math.min(winTop, winTop - st.overhang * tanProf);
-    result.ovhClipTop = effTop;
+    out.ovhClipTop = effTop;
 
     if (effTop <= winSill + 1e-4) {
-      result.ovhBlockedRatio = 1;
-      return result;
+      out.bayResults = bays.map(makeEmptyBay);
+      out.living = out.bayResults[1];
+      return out;
     }
-    const afterOvhArea = (wx1 - wx0) * (effTop - winSill);
-    result.ovhBlockedRatio = Math.max(0, 1 - afterOvhArea / rawWinArea);
 
-    let polys = [[[wx0, winSill], [wx1, winSill], [wx1, effTop], [wx0, effTop]]];
-    const myElev = (st.myFloor - 1) * st.storyH;
-
-    let areaAfterRoof = afterOvhArea;
+    // Build obstruction shadow hulls on y=0 plane ONCE for all 3 bays
     if (st.frontEnabled) {
       const southDepth = Math.max(6.0, st.shedSetback + st.shedDepth + 1.0);
-      const yN1 = -st.frontDist;
-      const yS1 = yN1 - southDepth;
-      const relRoofTop = st.frontHeight - myElev;
-      result.roofShadowZ = relRoofTop - st.frontDist * tanProf;
-
-      const roofHull = projectBoxShadowOnWindow(
-        st.frontOffset - st.frontWidth / 2, st.frontOffset + st.frontWidth / 2,
-        yS1, yN1, -myElev, relRoofTop, sx, sy, sz
+      const yN1 = -st.frontDist, yS1 = yN1 - southDepth;
+      out.roofShadowZ = st.frontHeight - st.frontDist * tanProf;
+      out.roofShadowPoly = projectBoxShadowOnWindow(
+        st.frontOffset - fWidth / 2, st.frontOffset + fWidth / 2,
+        yS1, yN1, 0, st.frontHeight, sx, sy, sz
       );
-      result.roofShadowPoly = roofHull;
-      polys = subtractConvexPoly(polys, roofHull);
-      areaAfterRoof = polys.reduce((s, p) => s + polyArea(p), 0);
-      result.roofBlockedRatio = afterOvhArea > 0 ? Math.max(0, 1 - areaAfterRoof / afterOvhArea) : 0;
-
       if (shedOn) {
-        const yN2 = -(st.frontDist + st.shedSetback);
-        const yS2 = yN2 - st.shedDepth;
-        const zBot2 = relRoofTop;
-        const zTop2 = relRoofTop + st.shedHeight;
-        result.shedShadowZ = zTop2 - (st.frontDist + st.shedSetback) * tanProf;
-
-        const shedHull = projectBoxShadowOnWindow(
+        const yN2 = -(st.frontDist + st.shedSetback), yS2 = yN2 - st.shedDepth;
+        out.shedShadowZ = (st.frontHeight + st.shedHeight) - (st.frontDist + st.shedSetback) * tanProf;
+        out.shedShadowPoly = projectBoxShadowOnWindow(
           st.shedOffset - st.shedWidth / 2, st.shedOffset + st.shedWidth / 2,
-          yS2, yN2, zBot2, zTop2, sx, sy, sz
+          yS2, yN2, st.frontHeight, st.frontHeight + st.shedHeight, sx, sy, sz
         );
-        result.shedShadowPoly = shedHull;
-
-        let sMinU = Infinity, sMaxU = -Infinity;
-        for (const p of shedHull) { if (p[0] < sMinU) sMinU = p[0]; if (p[0] > sMaxU) sMaxU = p[0]; }
-        result.shedShadowHitsWinX = (sMaxU >= wx0 && sMinU <= wx1);
-
-        polys = subtractConvexPoly(polys, shedHull);
       }
     }
 
-    result.windowPolys = polys;
-    const litWinArea = polys.reduce((s, p) => s + polyArea(p), 0);
-    result.sunlitWinArea = litWinArea;
-    result.frontBlockedRatio = afterOvhArea > 0 ? Math.max(0, 1 - litWinArea / afterOvhArea) : 0;
-    result.shedExtraBlockedRatio = afterOvhArea > 0 ? Math.max(0, (areaAfterRoof - litWinArea) / afterOvhArea) : 0;
-    result.shedExtraBlock = result.shedExtraBlockedRatio > 0.003;
-
-    const gbZ = Math.min(winTop - 0.05, Math.max(winSill + 0.05, 0.9));
-    if (gbZ <= effTop && (!result.roofShadowPoly || !pointInConvexCCW(0, gbZ, result.roofShadowPoly))
-        && (!result.shedShadowPoly || !pointInConvexCCW(0, gbZ, result.shedShadowPoly))) {
-      result.windowCenterLit = true;
-    }
-
-    if (!polys.length) return result;
-
-    const halfW = st.roomW / 2;
-    const D = st.roomD, H = st.roomH;
     const dx = -sx, dy = -sy, dz = -sz;
 
-    let totalFloorArea = 0, maxDepth = 0, minDepth = Infinity, maxBackZ = 0, lowestLitV = Infinity;
+    for (const b of bays) {
+      const br = makeEmptyBay(b);
+      const afterOvhArea = Math.max(0.001, (b.wx1 - b.wx0) * (effTop - winSill));
+      let polys = [[[b.wx0, winSill], [b.wx1, winSill], [b.wx1, effTop], [b.wx0, effTop]]];
 
-    for (const wp of polys) {
-      for (const pt of wp) if (pt[1] < lowestLitV) lowestLitV = pt[1];
+      let areaAfterRoof = afterOvhArea;
+      if (out.roofShadowPoly) {
+        polys = subtractConvexPoly(polys, out.roofShadowPoly);
+        areaAfterRoof = polys.reduce((s, p) => s + polyArea(p), 0);
+      }
+      if (out.shedShadowPoly) {
+        polys = subtractConvexPoly(polys, out.shedShadowPoly);
+      }
 
-      const fRaw = wp.map(([u, v]) => [u + v * (dx / sz), v * (dy / sz)]);
-      const fClip = clipPolygonRect(fRaw, -halfW, halfW, 0, D);
-      if (fClip.length >= 3) {
-        result.floorPolys.push(fClip);
-        totalFloorArea += polyArea(fClip);
-        for (const pt of fClip) {
-          if (pt[1] > maxDepth) maxDepth = pt[1];
-          if (pt[1] < minDepth) minDepth = pt[1];
+      br.windowPolys = polys;
+      const litWinArea = polys.reduce((s, p) => s + polyArea(p), 0);
+      br.sunlitWinArea = litWinArea;
+      br.frontBlockedRatio = Math.max(0, 1 - litWinArea / afterOvhArea);
+      br.shedExtraBlockedRatio = Math.max(0, (areaAfterRoof - litWinArea) / afterOvhArea);
+      br.shedExtraBlock = br.shedExtraBlockedRatio > 0.003;
+      if (br.shedExtraBlock) out.anyShedExtraBlock = true;
+
+      const midX = (b.wx0 + b.wx1) / 2;
+      const gbZ = Math.min(winTop - 0.05, Math.max(winSill + 0.05, 0.9));
+      if (gbZ <= effTop && (!out.roofShadowPoly || !pointInConvexCCW(midX, gbZ, out.roofShadowPoly))
+          && (!out.shedShadowPoly || !pointInConvexCCW(midX, gbZ, out.shedShadowPoly))) {
+        br.windowCenterLit = true;
+      }
+
+      let floorArea = 0, maxDepth = 0, minDepth = Infinity, lowestLitV = Infinity;
+      for (const wp of polys) {
+        for (const pt of wp) if (pt[1] < lowestLitV) lowestLitV = pt[1];
+
+        // Floor z=0
+        const fRaw = wp.map(([u, v]) => [u + v * (dx / sz), v * (dy / sz)]);
+        const fClip = clipPolygonRect(fRaw, b.x0, b.x1, 0, D);
+        if (fClip.length >= 3) {
+          br.floorPolys.push(fClip);
+          floorArea += polyArea(fClip);
+          for (const pt of fClip) {
+            if (pt[1] > maxDepth) maxDepth = pt[1];
+            if (pt[1] < minDepth) minDepth = pt[1];
+          }
         }
-      }
 
-      const tBack = D / dy;
-      const bRaw = wp.map(([u, v]) => [u + tBack * dx, v + tBack * dz]);
-      const bClip = clipPolygonRect(bRaw, -halfW, halfW, 0, H);
-      if (bClip.length >= 3) {
-        result.backPolys.push(bClip);
-        result.hitsBackWall = true;
-        maxDepth = D;
-        for (const pt of bClip) if (pt[1] > maxBackZ) maxBackZ = pt[1];
-      }
+        // Back wall y=D
+        const tBack = D / dy;
+        const bRaw = wp.map(([u, v]) => [u + tBack * dx, v + tBack * dz]);
+        const bClip = clipPolygonRect(bRaw, b.x0, b.x1, 0, H);
+        if (bClip.length >= 3) {
+          br.backPolys.push(bClip);
+          br.hitsBackWall = true;
+          maxDepth = D;
+        }
 
-      if (dx < -1e-4) {
-        const lRaw = wp.map(([u, v]) => { const t = (-halfW - u) / dx; return [t * dy, v + t * dz]; });
-        const lClip = clipPolygonRect(lRaw, 0, D, 0, H);
-        if (lClip.length >= 3) {
-          result.leftPolys.push(lClip);
-          for (const pt of lClip) {
-            if (pt[0] > maxDepth) maxDepth = pt[0];
-            if (pt[0] < minDepth) minDepth = pt[0];
+        // Left wall of this bay (x = b.x0) — for Living Room, this is the TV WALL!
+        if (dx < -1e-4) {
+          const lRaw = wp.map(([u, v]) => { const t = (b.x0 - u) / dx; return [t * dy, v + t * dz]; });
+          const lClip = clipPolygonRect(lRaw, 0, D, 0, H);
+          if (lClip.length >= 3) {
+            br.leftPolys.push(lClip);
+            for (const pt of lClip) {
+              if (pt[0] > maxDepth) maxDepth = pt[0];
+              if (pt[0] < minDepth) minDepth = pt[0];
+            }
+          }
+        }
+
+        // Right wall of this bay (x = b.x1)
+        if (dx > 1e-4) {
+          const rRaw = wp.map(([u, v]) => { const t = (b.x1 - u) / dx; return [t * dy, v + t * dz]; });
+          const rClip = clipPolygonRect(rRaw, 0, D, 0, H);
+          if (rClip.length >= 3) {
+            br.rightPolys.push(rClip);
+            for (const pt of rClip) {
+              if (pt[0] > maxDepth) maxDepth = pt[0];
+              if (pt[0] < minDepth) minDepth = pt[0];
+            }
           }
         }
       }
 
-      if (dx > 1e-4) {
-        const rRaw = wp.map(([u, v]) => { const t = (halfW - u) / dx; return [t * dy, v + t * dz]; });
-        const rClip = clipPolygonRect(rRaw, 0, D, 0, H);
-        if (rClip.length >= 3) {
-          result.rightPolys.push(rClip);
-          for (const pt of rClip) {
-            if (pt[0] > maxDepth) maxDepth = pt[0];
-            if (pt[0] < minDepth) minDepth = pt[0];
-          }
-        }
-      }
+      br.floorArea = floorArea;
+      br.maxDepth = maxDepth;
+      br.minDepth = minDepth === Infinity ? 0 : minDepth;
+      br.sillShadowDepth = lowestLitV < Infinity ? lowestLitV * (dy / sz) : 0;
+      out.totalFloorArea += floorArea;
+      out.bayResults.push(br);
     }
 
-    result.floorArea = totalFloorArea;
-    result.maxDepth = maxDepth;
-    result.minDepth = minDepth === Infinity ? 0 : minDepth;
-    result.sillShadowDepth = lowestLitV < Infinity ? lowestLitV * (dy / sz) : 0;
-    result.backWallMaxZ = maxBackZ;
-    return result;
+    out.living = out.bayResults[1];
+    // Check if TV screen area on living room west partition wall (y in [2.0, 4.0], z in [0.9, 1.9]) gets direct sun
+    for (const lp of out.living.leftPolys) {
+      const hitTv = clipPolygonRect(lp, 1.8, 4.2, 0.8, 2.0);
+      if (hitTv.length >= 3 && polyArea(hitTv) > 0.08) { out.tvWallLit = true; break; }
+    }
+    // Check if North-South sofa on east side of living room gets direct sun
+    const liv = out.living.bay;
+    const sofaX0 = liv.x1 - 1.55, sofaX1 = liv.x1 - 0.55;
+    for (const fp of out.living.floorPolys) {
+      const hitSofa = clipPolygonRect(fp, sofaX0, sofaX1, 1.5, Math.min(D - 0.6, 4.5));
+      if (hitSofa.length >= 3 && polyArea(hitSofa) > 0.15) { out.sofaLit = true; break; }
+    }
+    return out;
   }
 
   // ===================== DAILY COMPUTATION & HEATMAP =====================
   function getDailyCacheKey(st) {
     return [
       st.date, st.lat, st.lon, st.facing,
-      st.roomW, st.roomD, st.roomH, st.winW, st.winSill, st.winTop, st.overhang,
-      st.myFloor, st.storyH,
-      st.frontEnabled, st.frontDist, st.frontHeight, st.frontWidth, st.frontOffset,
+      st.houseW, st.livingW, st.roomD, st.roomH, st.winSill, st.winTop, st.overhang,
+      st.frontEnabled, st.sameWidth, st.frontDist, st.frontHeight, st.frontWidth, st.frontOffset,
       st.shedEnabled, st.shedHeight, st.shedSetback, st.shedWidth, st.shedDepth, st.shedOffset
     ].join('|');
   }
@@ -1100,15 +1035,16 @@
     const events = findSolarEvents(state.date, state.lat, state.lon);
     const samples = [];
     const step = 4;
-    let anySunMins = 0, anySunNoShedMins = 0;
-    let gbCenterMins = 0, gbCenterNoShedMins = 0;
-    let shedExtraMins = 0, maxDepthAllDay = 0;
+    let livSunMins = 0, livGbMins = 0, maxDepthAllDay = 0;
+    let sofaSunMins = 0, tvGlareMins = 0;
+    const shedBayMins = [0, 0, 0]; // [west, living, east]
+    let shedAnyMins = 0;
 
-    const G = 30;
-    const heat = new Float32Array(G * G);
-    const halfW = state.roomW / 2;
-    const winW = Math.min(state.winW, state.roomW - 0.1);
-    const wx0 = -winW / 2, wx1 = winW / 2;
+    // Floor heatmap across full 3-bay house (GX x GY)
+    const GX = 52, GY = 24;
+    const heat = new Float32Array(GX * GY);
+    const bays = getBays(state);
+    const W = state.houseW, halfW = W / 2, D = state.roomD;
     const ws = Math.min(state.winSill, state.winTop - 0.2);
 
     for (let m = 330; m <= 1140; m += step) {
@@ -1119,38 +1055,42 @@
         m,
         altDeg: ev.sun.altDeg,
         azDeg: ev.sun.azDeg,
-        maxDepth: ev.maxDepth,
-        noShedDepth: evNoShed.maxDepth,
-        sunFacing: ev.sunFacingWindow,
-        frontBlocked: ev.sunFacingWindow && ev.frontBlockedRatio > 0.98,
-        shedExtra: ev.shedExtraBlock
+        maxDepth: ev.living.maxDepth,
+        noShedDepth: evNoShed.living.maxDepth,
+        shedExtra: ev.anyShedExtraBlock,
+        shedExtraLiv: ev.living.shedExtraBlock
       });
 
-      if (ev.windowPolys.length > 0) {
-        anySunMins += step;
-        if (ev.maxDepth > maxDepthAllDay) maxDepthAllDay = ev.maxDepth;
+      if (ev.living.windowPolys.length > 0) {
+        livSunMins += step;
+        if (ev.living.maxDepth > maxDepthAllDay) maxDepthAllDay = ev.living.maxDepth;
       }
-      if (evNoShed.windowPolys.length > 0) anySunNoShedMins += step;
-      if (ev.windowCenterLit) gbCenterMins += step;
-      if (evNoShed.windowCenterLit) gbCenterNoShedMins += step;
-      if (ev.shedExtraBlock) shedExtraMins += step;
+      if (ev.living.windowCenterLit) livGbMins += step;
+      if (ev.sofaLit) sofaSunMins += step;
+      if (ev.tvWallLit) tvGlareMins += step;
+      if (ev.anyShedExtraBlock) shedAnyMins += step;
+      for (let bi = 0; bi < 3; bi++) if (ev.bayResults[bi].shedExtraBlock) shedBayMins[bi] += step;
 
-      if (ev.windowPolys.length > 0 && ev.sz > 0.004 && ev.sy < -0.004) {
+      if (ev.sunFacingWindow && ev.sz > 0.004 && ev.sy < -0.004) {
         const negSy = -ev.sy;
         const kX = ev.sx / negSy, kZ = ev.sz / negSy;
         const dtH = step / 60, effTop = ev.ovhClipTop;
-        for (let iy = 0; iy < G; iy++) {
-          const y = (iy + 0.5) / G * state.roomD;
+        for (let iy = 0; iy < GY; iy++) {
+          const y = (iy + 0.5) / GY * D;
           const v = y * kZ;
           if (v < ws || v > effTop) continue;
           const xShift = y * kX;
-          for (let ix = 0; ix < G; ix++) {
-            const x = -halfW + (ix + 0.5) / G * state.roomW;
+          for (let ix = 0; ix < GX; ix++) {
+            const x = -halfW + (ix + 0.5) / GX * W;
+            // Find which bay (x) belongs to; ray must exit through THAT bay's window (partition walls block cross-bay rays!)
+            let bay = bays[1];
+            if (x < bays[0].x1) bay = bays[0];
+            else if (x > bays[2].x0) bay = bays[2];
             const u = x + xShift;
-            if (u < wx0 || u > wx1) continue;
+            if (u < bay.wx0 || u > bay.wx1) continue;
             if (ev.roofShadowPoly && pointInConvexCCW(u, v, ev.roofShadowPoly)) continue;
             if (ev.shedShadowPoly && pointInConvexCCW(u, v, ev.shedShadowPoly)) continue;
-            heat[iy * G + ix] += dtH;
+            heat[iy * GX + ix] += dtH;
           }
         }
       }
@@ -1158,22 +1098,21 @@
 
     const shedCritAngle = state.shedSetback > 0.01 ? Math.atan2(state.shedHeight, state.shedSetback) * RAD : 90;
     dailySamples = samples;
-    floorHeatGrid = { G, data: heat };
+    floorHeatGrid = { GX, GY, data: heat };
     dailyStats = {
       events,
-      anySunHours: anySunMins / 60,
-      anySunNoShedHours: anySunNoShedMins / 60,
-      gbCenterHours: gbCenterMins / 60,
-      gbCenterNoShedHours: gbCenterNoShedMins / 60,
-      shedLossAnyMins: Math.max(0, anySunNoShedMins - anySunMins),
-      shedLossGbMins: Math.max(0, gbCenterNoShedMins - gbCenterMins),
-      shedExtraMins,
+      livSunHours: livSunMins / 60,
+      livGbHours: livGbMins / 60,
+      sofaSunHours: sofaSunMins / 60,
+      tvGlareHours: tvGlareMins / 60,
+      shedBayMins,
+      shedAnyMins,
       maxDepthAllDay,
       shedCritAngle
     };
   }
 
-  // ===================== DRAWING HELPERS (DIMENSIONS & PILL LABELS) =====================
+  // ===================== DRAWING HELPERS =====================
   function fmtTime(mins) {
     if (mins == null || isNaN(mins)) return '--:--';
     const m = Math.round(((mins % 1440) + 1440) % 1440);
@@ -1225,33 +1164,20 @@
     return { ctx, w, h };
   }
 
-  /**
-   * Draw a crisp pill-backed dimension label clamped within canvas bounds [pad, w-pad] x [pad, h-pad].
-   */
-  function drawTag(ctx, x, y, text, color = '#1c222b', bg = 'rgba(255,255,255,0.92)', border = 'rgba(28,34,43,0.18)', w = 9999, h = 9999, font = 'bold 10.5px -apple-system, sans-serif') {
+  function drawTag(ctx, x, y, text, color = '#1c222b', bg = 'rgba(255,255,255,0.93)', border = 'rgba(28,34,43,0.18)', w = 9999, h = 9999, font = 'bold 10.5px -apple-system, sans-serif') {
     ctx.save();
     ctx.font = font;
     const tw = ctx.measureText(text).width + 10;
     const th = 17;
     const cx = Math.max(tw / 2 + 5, Math.min(w - tw / 2 - 5, x));
     const cy = Math.max(th / 2 + 4, Math.min(h - th / 2 - 4, y));
-    ctx.fillStyle = bg;
-    ctx.strokeStyle = border;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.roundRect(cx - tw / 2, cy - th / 2, tw, th, 4);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = color;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    ctx.fillStyle = bg; ctx.strokeStyle = border; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(cx - tw / 2, cy - th / 2, tw, th, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(text, cx, cy + 0.5);
     ctx.restore();
   }
 
-  /**
-   * Architectural 2D dimension line between (x1,y1) and (x2,y2) with tick marks & centered label.
-   */
   function drawDim2D(ctx, x1, y1, x2, y2, label, color = '#3c4b5c', w = 9999, h = 9999, offsetN = 0) {
     const dx = x2 - x1, dy = y2 - y1;
     const len = Math.hypot(dx, dy);
@@ -1262,18 +1188,14 @@
     const ax2 = x2 + nx * offsetN, ay2 = y2 + ny * offsetN;
 
     ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = color; ctx.lineWidth = 1.2;
     ctx.beginPath();
-    // Main line
     ctx.moveTo(ax1, ay1); ctx.lineTo(ax2, ay2);
-    // End ticks
     const tk = 4;
     ctx.moveTo(ax1 - nx * tk, ay1 - ny * tk); ctx.lineTo(ax1 + nx * tk, ay1 + ny * tk);
     ctx.moveTo(ax2 - nx * tk, ay2 - ny * tk); ctx.lineTo(ax2 + nx * tk, ay2 + ny * tk);
     ctx.stroke();
 
-    // Small arrowheads
     const aw = 4.5, ah = 2.6;
     ctx.fillStyle = color;
     ctx.beginPath();
@@ -1288,33 +1210,28 @@
     ctx.closePath(); ctx.fill();
     ctx.restore();
 
-    if (label) {
-      drawTag(ctx, (ax1 + ax2) / 2, (ay1 + ay2) / 2, label, color, 'rgba(255,255,255,0.94)', color + '55', w, h);
-    }
+    if (label) drawTag(ctx, (ax1 + ax2) / 2, (ay1 + ay2) / 2, label, color, 'rgba(255,255,255,0.94)', color + '55', w, h);
   }
 
   // ===================== RENDER 1: AUTO-CENTERED 3D PERSPECTIVE VIEW =====================
   function compute3DFraming(st, w, h, camObj) {
-    const W = st.roomW, D = st.roomD, H = st.roomH;
+    const W = st.houseW, D = st.roomD, H = st.roomH;
     const halfW = W / 2;
-    const showCloseExt = st.showExt && st.frontEnabled && st.frontDist <= 18 && st.myFloor === 1;
+    const showCloseExt = st.showExt && st.frontEnabled && st.frontDist <= 18;
+    const fWidth = getEffFrontWidth(st);
 
-    // Scene geometry bounding box in world coordinates
     let minX = -halfW - 0.6, maxX = halfW + 0.8;
-    let minY = -Math.max(0.6, st.overhang + 0.4), maxY = D + 0.4;
+    let minY = -Math.max(0.6, st.overhang + 0.4), maxY = D + 0.5;
     let minZ = 0, maxZ = H + 0.4;
 
-    let southVisW = 0, byNorth = 0, bySouth = 0;
+    let byNorth = 0, bySouth = 0;
     if (showCloseExt) {
-      // Visual width of south building covers our room + shed comfortably without making tiny zoom
-      const reqHalfX = Math.max(halfW + 1.8, Math.abs(st.shedOffset) + st.shedWidth / 2 + 1.2);
-      southVisW = Math.min(st.frontWidth, Math.max(8, reqHalfX * 2));
       byNorth = -st.frontDist;
       const bDepth = Math.max(5.5, st.shedSetback + st.shedDepth + 0.8);
       bySouth = byNorth - bDepth;
 
-      minX = Math.min(minX, st.frontOffset - southVisW / 2, st.shedEnabled ? st.shedOffset - st.shedWidth / 2 - 0.5 : 0);
-      maxX = Math.max(maxX, st.frontOffset + southVisW / 2, st.shedEnabled ? st.shedOffset + st.shedWidth / 2 + 0.5 : 0);
+      minX = Math.min(minX, st.frontOffset - fWidth / 2 - 0.5, st.shedEnabled ? st.shedOffset - st.shedWidth / 2 - 0.4 : 0);
+      maxX = Math.max(maxX, st.frontOffset + fWidth / 2 + 0.5, st.shedEnabled ? st.shedOffset + st.shedWidth / 2 + 0.4 : 0);
       minY = Math.min(minY, bySouth);
       maxZ = Math.max(maxZ, st.frontHeight + (st.shedEnabled ? st.shedHeight + 0.6 : 0.4));
     }
@@ -1322,9 +1239,8 @@
     const cx = (minX + maxX) / 2;
     const cy = (minY + maxY) / 2;
     const cz = (minZ + maxZ) / 2;
-
     const span = Math.hypot(maxX - minX, maxY - minY, maxZ - minZ);
-    const dist = Math.max(12, span * 2.1);
+    const dist = Math.max(16, span * 2.15);
 
     const cosY = Math.cos(camObj.yaw), sinY = Math.sin(camObj.yaw);
     const cosP = Math.cos(camObj.pitch), sinP = Math.sin(camObj.pitch);
@@ -1335,63 +1251,46 @@
       const y1 = rx * sinY + ry * cosY;
       const y2 = y1 * cosP - rz * sinP;
       const z2 = y1 * sinP + rz * cosP;
-      const depth = Math.max(0.8, y2 + dist);
+      const depth = Math.max(1.0, y2 + dist);
       return { ux: x1 / depth, uy: -z2 / depth, depth };
     };
 
-    // Project all 8 bounding box corners to guarantee 100% centered & unclipped fit!
     let uMinX = Infinity, uMaxX = -Infinity, uMinY = Infinity, uMaxY = -Infinity;
-    for (const bx of [minX, maxX]) {
-      for (const by of [minY, maxY]) {
-        for (const bz of [minZ, maxZ]) {
-          const p = rawProject(bx, by, bz);
-          if (p.ux < uMinX) uMinX = p.ux;
-          if (p.ux > uMaxX) uMaxX = p.ux;
-          if (p.uy < uMinY) uMinY = p.uy;
-          if (p.uy > uMaxY) uMaxY = p.uy;
-        }
-      }
+    for (const bx of [minX, maxX]) for (const by of [minY, maxY]) for (const bz of [minZ, maxZ]) {
+      const p = rawProject(bx, by, bz);
+      if (p.ux < uMinX) uMinX = p.ux; if (p.ux > uMaxX) uMaxX = p.ux;
+      if (p.uy < uMinY) uMinY = p.uy; if (p.uy > uMaxY) uMaxY = p.uy;
     }
 
-    const padX = Math.max(26, w * 0.06);
-    const padTop = 44;
-    const padBot = 36;
+    const padX = Math.max(24, w * 0.055);
+    const padTop = 44, padBot = 36;
     const availW = Math.max(60, w - padX * 2);
     const availH = Math.max(60, h - padTop - padBot);
 
-    const baseScale = Math.min(
-      availW / Math.max(1e-4, uMaxX - uMinX),
-      availH / Math.max(1e-4, uMaxY - uMinY)
-    );
+    const baseScale = Math.min(availW / Math.max(1e-4, uMaxX - uMinX), availH / Math.max(1e-4, uMaxY - uMinY));
     const scale = baseScale * camObj.zoom;
-    const midUX = (uMinX + uMaxX) / 2;
-    const midUY = (uMinY + uMaxY) / 2;
-    const screenCX = w * 0.5;
-    const screenCY = padTop + availH * 0.5;
+    const midUX = (uMinX + uMaxX) / 2, midUY = (uMinY + uMaxY) / 2;
+    const screenCX = w * 0.5, screenCY = padTop + availH * 0.5;
 
     const project = (x, y, z) => {
       const p = rawProject(x, y, z);
-      return {
-        x: screenCX + (p.ux - midUX) * scale,
-        y: screenCY + (p.uy - midUY) * scale,
-        z: p.depth
-      };
+      return { x: screenCX + (p.ux - midUX) * scale, y: screenCY + (p.uy - midUY) * scale, z: p.depth };
     };
 
     const camX = cx + (-dist * cosP) * sinY;
     const camY = cy + (-dist * cosP) * cosY;
 
-    return { project, showCloseExt, southVisW, byNorth, bySouth, camX, camY, bounds: { minX, maxX, minY, maxY, minZ, maxZ } };
+    return { project, showCloseExt, fWidth, byNorth, bySouth, camX, camY, bounds: { minX, maxX, minY, maxY, minZ, maxZ } };
   }
 
   function draw3D(ev) {
     const canvas = document.getElementById('canvas3d');
     const { ctx, w, h } = setupCanvas(canvas);
-    const W = state.roomW, D = state.roomD, H = state.roomH;
+    const W = state.houseW, D = state.roomD, H = state.roomH;
     const halfW = W / 2;
+    const bays = ev.bays;
 
-    const alt = ev.sun.altDeg;
-    const isDay = alt > 0;
+    const alt = ev.sun.altDeg, isDay = alt > 0;
     const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
     if (!isDay) {
       bgGrad.addColorStop(0, '#1c2433'); bgGrad.addColorStop(1, '#2c3547');
@@ -1404,7 +1303,7 @@
     ctx.fillRect(0, 0, w, h);
 
     const frame = compute3DFraming(state, w, h, cam);
-    const { project, showCloseExt, southVisW, byNorth, bySouth, camX, camY } = frame;
+    const { project, showCloseExt, fWidth, byNorth, bySouth, camX, camY } = frame;
 
     function fillPoly3D(pts3, fill, stroke, lineWidth = 1) {
       if (pts3.length < 3) return;
@@ -1434,11 +1333,6 @@
       drawDim2D(ctx, pa.x, pa.y, pb.x, pb.y, label, color, w, h);
     }
 
-    const showBackWall = camY < D;
-    const showFrontWall = camY > 0;
-    const showLeftWall = camX > -halfW;
-    const showRightWall = camX < halfW;
-
     const drawBox3D = (x0, x1, y0, y1, z0, z1, topC, sideC, frontC, strokeC = 'rgba(60,55,48,0.38)') => {
       const faces = [
         { d: Math.hypot((x0+x1)/2 - camX, y0 - camY), pts: [[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]], c: frontC },
@@ -1453,30 +1347,27 @@
 
     const drawExteriorSouth = () => {
       if (!showCloseExt) return;
-      const bx0 = state.frontOffset - southVisW / 2, bx1 = state.frontOffset + southVisW / 2;
+      const bx0 = state.frontOffset - fWidth / 2, bx1 = state.frontOffset + fWidth / 2;
       const bH = state.frontHeight;
 
-      // Courtyard ground pad
+      // Courtyard ground
       fillPoly3D(
         [[bx0, 0, -0.01], [bx1, 0, -0.01], [bx1, byNorth, -0.01], [bx0, byNorth, -0.01]],
         'rgba(216, 212, 200, 0.56)', 'rgba(160, 154, 140, 0.45)', 1
       );
-      // North-South centerline on courtyard & roof for clear East-West reference
       line3D([0, 0, 0.01], [0, byNorth, 0.01], 'rgba(47, 102, 153, 0.35)', 1, [4, 4]);
 
-      // South Building Main Block
+      // South Building Main Block (same width as North house!)
       drawBox3D(
         bx0, bx1, bySouth, byNorth, 0, bH,
-        'rgba(205, 202, 194, 0.58)', 'rgba(182, 178, 170, 0.50)', 'rgba(192, 188, 180, 0.52)',
+        'rgba(205, 202, 194, 0.56)', 'rgba(182, 178, 170, 0.48)', 'rgba(192, 188, 180, 0.50)',
         'rgba(100, 108, 118, 0.58)'
       );
-      // Glazing hint on south building north facade
-      if (bx1 - bx0 > 2.4) {
-        fillPoly3D(
-          [[bx0 + 1.0, byNorth + 0.01, 0.15], [bx1 - 1.0, byNorth + 0.01, 0.15], [bx1 - 1.0, byNorth + 0.01, Math.max(0.5, bH - 0.35)], [bx0 + 1.0, byNorth + 0.01, Math.max(0.5, bH - 0.35)]],
-          'rgba(145, 192, 226, 0.22)', 'rgba(76, 112, 147, 0.36)', 1
-        );
-      }
+      // Glazing hint across south building north facade
+      fillPoly3D(
+        [[bx0 + 0.4, byNorth + 0.01, 0.15], [bx1 - 0.4, byNorth + 0.01, 0.15], [bx1 - 0.4, byNorth + 0.01, Math.max(0.5, bH - 0.35)], [bx0 + 0.4, byNorth + 0.01, Math.max(0.5, bH - 0.35)]],
+        'rgba(145, 192, 226, 0.22)', 'rgba(76, 112, 147, 0.36)', 1
+      );
 
       // Rooftop Tin Shed
       if (state.shedEnabled) {
@@ -1486,20 +1377,15 @@
         const sySouth = syNorth - state.shedDepth;
         const szTop = bH + state.shedHeight;
 
-        // Cast shed shadow onto the south roof
+        // Cast shed shadow onto south roof
         if (isDay && ev.sz > 0.02) {
-          const castRoof = (vx, vy, vz) => {
-            const t = (vz - bH) / ev.sz;
-            return [vx - t * ev.sx, vy - t * ev.sy];
-          };
+          const castRoof = (vx, vy, vz) => { const t = (vz - bH) / ev.sz; return [vx - t * ev.sx, vy - t * ev.sy]; };
           const sPts = [];
           for (const vx of [sx0, sx1]) for (const vy of [sySouth, syNorth]) {
             sPts.push([vx, vy]); sPts.push(castRoof(vx, vy, szTop));
           }
           const clippedRoof = clipPolygonRect(convexHullCCW(sPts), bx0, bx1, bySouth, byNorth);
-          if (clippedRoof.length >= 3) {
-            fillPoly3D(clippedRoof.map(p => [p[0], p[1], bH + 0.02]), 'rgba(43, 59, 78, 0.26)', null);
-          }
+          if (clippedRoof.length >= 3) fillPoly3D(clippedRoof.map(p => [p[0], p[1], bH + 0.02]), 'rgba(43, 59, 78, 0.26)', null);
         }
 
         drawBox3D(
@@ -1508,19 +1394,75 @@
           'rgba(40, 56, 76, 0.90)'
         );
 
-        // Dimension callouts on shed & roof
+        // === Key Solar Grazing Rays from Tin Shed Top Edge (3D) ===
+        if (isDay && ev.sz > 0.01 && ev.sy < -0.01) {
+          const traceShedRay = (vx, vy, vz) => {
+            // Ray moves along -(sx, sy, sz): dy = -sy > 0, dz = -sz < 0
+            const tGround = vz / ev.sz;
+            const tWall = (-vy) / (-ev.sy); // hits y=0 plane
+            const tHit = Math.min(tGround, tWall);
+            const hitWall = tWall <= tGround;
+            const hx = vx - tHit * ev.sx;
+            const hy = vy - tHit * ev.sy;
+            const hz = Math.max(0, vz - tHit * ev.sz);
+            return { hit: [hx, hy, hz], hitWall, tHit };
+          };
+
+          const rayColor = ev.anyShedExtraBlock ? '#d63031' : '#e05a2b';
+          // Trace rays from the two north-top corners + midpoint of the tin shed
+          const topOrigins = [
+            [sx0, syNorth, szTop],
+            [sx1, syNorth, szTop],
+            [state.shedOffset, syNorth, szTop]
+          ];
+          // Incoming sky segment + outgoing shadow ray
+          for (let ri = 0; ri < topOrigins.length; ri++) {
+            const o = topOrigins[ri];
+            const skyPt = [o[0] + ev.sx * 2.2, o[1] + ev.sy * 2.2, o[2] + ev.sz * 2.2];
+            const res = traceShedRay(o[0], o[1], o[2]);
+            const isMid = ri === 2;
+            // Sky-to-shed incoming sun ray
+            line3D(skyPt, o, 'rgba(245, 185, 58, 0.78)', isMid ? 1.8 : 1.2, [4, 3]);
+            // Shed-top-to-target grazing shadow ray
+            line3D(o, res.hit, rayColor, isMid ? 2.4 : 1.5, isMid ? null : [5, 3]);
+            // Glowing dot on shed top edge & landing point
+            const pO = project(...o), pH = project(...res.hit);
+            ctx.save();
+            ctx.beginPath(); ctx.arc(pO.x, pO.y, isMid ? 3.5 : 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#f5b93a'; ctx.fill(); ctx.strokeStyle = rayColor; ctx.lineWidth = 1.2; ctx.stroke();
+            ctx.beginPath(); ctx.arc(pH.x, pH.y, isMid ? 4.2 : 3.0, 0, Math.PI * 2);
+            ctx.fillStyle = rayColor; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
+            ctx.restore();
+
+            // Label the center grazing ray landing point!
+            if (isMid && state.showDims) {
+              const midRay = [(o[0] + res.hit[0]) * 0.5, (o[1] + res.hit[1]) * 0.5, (o[2] + res.hit[2]) * 0.5];
+              const pLbl = project(...midRay);
+              const landDesc = res.hitWall
+                ? `铁皮顶射线→南墙高${res.hit[2].toFixed(2)}m`
+                : `铁皮顶射线→落院距北房${(-res.hit[1]).toFixed(1)}m`;
+              drawTag(ctx, pLbl.x, pLbl.y - 12, landDesc, '#b32424', 'rgba(255,245,245,0.95)', '#d63031', w, h, 'bold 10px -apple-system, sans-serif');
+            }
+          }
+
+          // Reference grazing ray from South Roof North Edge at same X (to compare roof vs shed!)
+          const roofO = [state.shedOffset, byNorth, bH];
+          const roofRes = traceShedRay(roofO[0], roofO[1], roofO[2]);
+          line3D(roofO, roofRes.hit, 'rgba(229, 142, 25, 0.85)', 1.5, [4, 4]);
+          const pRH = project(...roofRes.hit);
+          ctx.save();
+          ctx.beginPath(); ctx.arc(pRH.x, pRH.y, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#e58e19'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke();
+          ctx.restore();
+        }
+
         if (state.showDims) {
-          // Setback dimension line on south roof
           if (state.shedSetback > 0.3) {
             dim3D([state.shedOffset, byNorth, bH + 0.04], [state.shedOffset, syNorth, bH + 0.04], `退台 ${state.shedSetback.toFixed(1)}m`, '#2c4a66');
           }
-          // Shed height
           dim3D([sx1 + 0.15, syNorth, bH], [sx1 + 0.15, syNorth, szTop], `高${state.shedHeight.toFixed(1)}m`, '#2c4a66');
-          // Shed width & depth tag above shed
           const pShedTop = project(state.shedOffset, (syNorth + sySouth) / 2, szTop + 0.32);
           drawTag(ctx, pShedTop.x, pShedTop.y, `铁皮盒 宽${state.shedWidth.toFixed(1)}×深${state.shedDepth.toFixed(1)}m`, '#1f364d', 'rgba(237,242,247,0.95)', '#4a637c', w, h);
-
-          // East-West offset callout if shifted
           if (Math.abs(state.shedOffset) >= 0.5) {
             dim3D([0, syNorth, bH + 0.06], [state.shedOffset, syNorth, bH + 0.06], state.shedOffset > 0 ? `偏东 ${state.shedOffset.toFixed(1)}m` : `偏西 ${(-state.shedOffset).toFixed(1)}m`, '#c43c3c');
           }
@@ -1528,100 +1470,153 @@
       }
 
       if (state.showDims) {
-        // Spacing dimension (5.0m)
-        const dimX = Math.min(bx1 - 0.3, halfW + 0.65);
-        dim3D([dimX, 0, 0.03], [dimX, byNorth, 0.03], `间距 ${state.frontDist.toFixed(1)}m`, '#1f4f7a');
-        // South building height (3.5m)
-        dim3D([bx0 - 0.2, byNorth, 0], [bx0 - 0.2, byNorth, bH], `南房 ${bH.toFixed(1)}m`, '#4e5968');
+        dim3D([bx1 + 0.35, 0, 0.03], [bx1 + 0.35, byNorth, 0.03], `间距 ${state.frontDist.toFixed(1)}m`, '#1f4f7a');
+        dim3D([bx0 - 0.25, byNorth, 0], [bx0 - 0.25, byNorth, bH], `南房 ${bH.toFixed(1)}m`, '#4e5968');
       }
     };
 
     const drawExtFirst = camY > 0;
     if (drawExtFirst) drawExteriorSouth();
 
+    const showBackWall = camY < D;
+    const showFrontWall = camY > 0;
+    const showLeftWall = camX > -halfW;
+    const showRightWall = camX < halfW;
     const shadeAlpha = isDay ? 1 : 0.45;
     const floorBase = isDay ? '#d8d2c6' : '#535b6b';
     const wallBackCol = isDay ? '#ebe7de' : '#626b7c';
     const wallSideCol = isDay ? '#e2ddd2' : '#596273';
 
-    // 1. Floor + 1m Grid
+    // 1. Full North House Floor + 1m Grid
     fillPoly3D([[-halfW, 0, 0], [halfW, 0, 0], [halfW, D, 0], [-halfW, D, 0]], floorBase, '#b8b0a0', 1.2);
     for (let x = Math.ceil(-halfW); x <= Math.floor(halfW); x++) {
-      line3D([x, 0, 0], [x, D, 0], isDay ? 'rgba(120,112,98,0.22)' : 'rgba(255,255,255,0.1)', 1);
+      line3D([x, 0, 0], [x, D, 0], isDay ? 'rgba(120,112,98,0.20)' : 'rgba(255,255,255,0.1)', 1);
     }
     for (let y = 1; y < D; y++) {
-      line3D([-halfW, y, 0], [halfW, y, 0], isDay ? 'rgba(120,112,98,0.22)' : 'rgba(255,255,255,0.1)', 1);
+      line3D([-halfW, y, 0], [halfW, y, 0], isDay ? 'rgba(120,112,98,0.20)' : 'rgba(255,255,255,0.1)', 1);
     }
 
-    // 2. Interior Walls
+    // 2. Outer Walls
     if (showBackWall) fillPoly3D([[-halfW, D, 0], [halfW, D, 0], [halfW, D, H], [-halfW, D, H]], wallBackCol, '#bdb5a6', 1.1);
     if (showLeftWall) fillPoly3D([[-halfW, 0, 0], [-halfW, D, 0], [-halfW, D, H], [-halfW, 0, H]], wallSideCol, '#bdb5a6', 1.1);
     if (showRightWall) fillPoly3D([[halfW, 0, 0], [halfW, D, 0], [halfW, D, H], [halfW, 0, H]], wallSideCol, '#bdb5a6', 1.1);
 
-    // 3. Sunlit Patches
-    const sunFill = ev.sun.altDeg < 12 ? `rgba(255, 195, 92, ${0.78 * shadeAlpha})` : `rgba(255, 222, 128, ${0.86 * shadeAlpha})`;
-    const sunWallFill = ev.sun.altDeg < 12 ? `rgba(255, 200, 102, ${0.70 * shadeAlpha})` : `rgba(255, 228, 145, ${0.78 * shadeAlpha})`;
-    const sunStroke = 'rgba(229, 142, 25, 0.88)';
-    for (const poly of ev.floorPolys) fillPoly3D(poly.map(p => [p[0], p[1], 0.006]), sunFill, sunStroke, 1.5);
-    if (showBackWall) for (const poly of ev.backPolys) fillPoly3D(poly.map(p => [p[0], D - 0.006, p[1]]), sunWallFill, sunStroke, 1.3);
-    if (showLeftWall) for (const poly of ev.leftPolys) fillPoly3D(poly.map(p => [-halfW + 0.006, p[0], p[1]]), sunWallFill, sunStroke, 1.3);
-    if (showRightWall) for (const poly of ev.rightPolys) fillPoly3D(poly.map(p => [halfW - 0.006, p[0], p[1]]), sunWallFill, sunStroke, 1.3);
+    // 3. Two Interior Partition Walls (semi-translucent so you see into all 3 rooms cleanly!)
+    const partCol = isDay ? 'rgba(220, 214, 202, 0.52)' : 'rgba(92, 100, 116, 0.52)';
+    const xPartW = bays[1].x0; // between West Bedroom & Center Living Room (TV WALL!)
+    const xPartE = bays[1].x1; // between Center Living Room & East Bedroom
+    fillPoly3D([[xPartW, 0, 0], [xPartW, D, 0], [xPartW, D, H], [xPartW, 0, H]], partCol, '#9c9484', 1.3);
+    fillPoly3D([[xPartE, 0, 0], [xPartE, D, 0], [xPartE, D, H], [xPartE, 0, H]], partCol, '#9c9484', 1.3);
 
-    // 4. Optional Furniture
-    if (state.showFurn) {
-      const sy0 = Math.min(D - 1.2, 2.7), sy1 = Math.min(D - 0.3, sy0 + 0.9);
-      const sx0 = -Math.min(halfW - 0.3, 1.15), sx1 = Math.min(halfW - 0.3, 1.15);
-      drawBox3D(sx0, sx1, sy0, sy1, 0, 0.42, 'rgba(130,145,160,0.42)', 'rgba(105,120,136,0.45)', 'rgba(115,130,146,0.45)');
-      drawBox3D(sx0, sx1, sy1 - 0.22, sy1, 0.42, 0.82, 'rgba(120,135,150,0.48)', 'rgba(98,112,128,0.48)', 'rgba(108,122,138,0.48)');
-      const ty0 = Math.max(0.9, sy0 - 0.95), ty1 = Math.max(1.4, sy0 - 0.35);
-      if (ty1 > ty0 + 0.2) drawBox3D(-0.55, 0.55, ty0, ty1, 0.35, 0.42, 'rgba(176,144,106,0.55)', 'rgba(150,120,84,0.55)', 'rgba(160,130,94,0.55)');
+    // 4. Sunlit Patches for ALL THREE BAYS!
+    const sunFill = ev.sun.altDeg < 12 ? `rgba(255, 195, 92, ${0.78 * shadeAlpha})` : `rgba(255, 222, 128, ${0.86 * shadeAlpha})`;
+    const sunWallFill = ev.sun.altDeg < 12 ? `rgba(255, 200, 102, ${0.65 * shadeAlpha})` : `rgba(255, 228, 145, ${0.72 * shadeAlpha})`;
+    const sunStroke = 'rgba(229, 142, 25, 0.85)';
+
+    for (const br of ev.bayResults) {
+      for (const poly of br.floorPolys) fillPoly3D(poly.map(p => [p[0], p[1], 0.008]), sunFill, sunStroke, 1.4);
+      if (showBackWall) for (const poly of br.backPolys) fillPoly3D(poly.map(p => [p[0], D - 0.008, p[1]]), sunWallFill, sunStroke, 1.2);
+      // Partition / side wall lit patches
+      const drawL = br.bay.id === 'west' ? showLeftWall : true;
+      const drawR = br.bay.id === 'east' ? showRightWall : true;
+      if (drawL) for (const poly of br.leftPolys) fillPoly3D(poly.map(p => [br.bay.x0 + 0.01, p[0], p[1]]), sunWallFill, sunStroke, 1.1);
+      if (drawR) for (const poly of br.rightPolys) fillPoly3D(poly.map(p => [br.bay.x1 - 0.01, p[0], p[1]]), sunWallFill, sunStroke, 1.1);
     }
 
-    // 5. Light Shafts
-    if (state.showBeams && ev.windowPolys.length > 0 && (ev.floorPolys.length > 0 || ev.backPolys.length > 0)) {
-      const beamColor = ev.sun.altDeg < 12 ? 'rgba(255, 198, 96, 0.13)' : 'rgba(255, 224, 128, 0.14)';
+    // 5. Realistic 3-Bay Furniture: Center Living Room (N-S Sofa facing West + Coffee Table + TV on West Wall) + Bedroom Beds!
+    if (state.showFurn) {
+      // --- Center Living Room ---
+      const liv = bays[1];
+      const sofaY0 = Math.max(1.2, D * 0.24), sofaY1 = Math.min(D - 0.8, sofaY0 + 3.0);
+      const sofaX1 = liv.x1 - 0.65;        // Backrest side (East)
+      const sofaX0 = sofaX1 - 0.95;        // Front seat edge (facing West!)
+      // Sofa seat
+      drawBox3D(sofaX0, sofaX1, sofaY0, sofaY1, 0, 0.42, 'rgba(116,134,154,0.68)', 'rgba(92,108,128,0.70)', 'rgba(102,118,138,0.70)');
+      // Sofa backrest along EAST edge (facing WEST toward TV!)
+      drawBox3D(sofaX1 - 0.24, sofaX1, sofaY0, sofaY1, 0.42, 0.86, 'rgba(104,122,142,0.75)', 'rgba(84,100,118,0.75)', 'rgba(92,108,128,0.75)');
+      // Sofa armrests (North & South ends)
+      drawBox3D(sofaX0, sofaX1, sofaY0, sofaY0 + 0.2, 0.42, 0.64, 'rgba(104,122,142,0.72)', 'rgba(84,100,118,0.72)', 'rgba(92,108,128,0.72)');
+      drawBox3D(sofaX0, sofaX1, sofaY1 - 0.2, sofaY1, 0.42, 0.64, 'rgba(104,122,142,0.72)', 'rgba(84,100,118,0.72)', 'rgba(92,108,128,0.72)');
+
+      // Coffee Table (North-South, west of sofa)
+      const ctX1 = sofaX0 - 0.45, ctX0 = ctX1 - 0.65;
+      drawBox3D(ctX0, ctX1, sofaY0 + 0.45, sofaY1 - 0.45, 0.34, 0.42, 'rgba(176,144,106,0.72)', 'rgba(150,120,84,0.72)', 'rgba(160,130,94,0.72)');
+
+      // TV Console & TV Screen on WEST partition wall (x = liv.x0, facing East!)
+      const tvY0 = sofaY0 + 0.35, tvY1 = sofaY1 - 0.35;
+      drawBox3D(liv.x0 + 0.02, liv.x0 + 0.42, tvY0, tvY1, 0, 0.48, 'rgba(152,130,104,0.75)', 'rgba(128,108,84,0.75)', 'rgba(138,118,94,0.75)');
+      // Black TV panel mounted on west partition wall
+      fillPoly3D(
+        [[liv.x0 + 0.06, tvY0 + 0.3, 0.85], [liv.x0 + 0.06, tvY1 - 0.3, 0.85], [liv.x0 + 0.06, tvY1 - 0.3, 1.85], [liv.x0 + 0.06, tvY0 + 0.3, 1.85]],
+        'rgba(24, 30, 40, 0.88)', '#111', 1.2
+      );
+
+      // --- West Bedroom & East Bedroom Beds ---
+      for (const b of [bays[0], bays[2]]) {
+        const bw = b.x1 - b.x0;
+        const bedW = Math.min(1.8, bw - 0.9);
+        const bxC = (b.x0 + b.x1) / 2;
+        const by1 = D - 0.35, by0 = Math.max(1.8, by1 - 2.1);
+        drawBox3D(bxC - bedW / 2, bxC + bedW / 2, by0, by1, 0, 0.45, 'rgba(235,232,226,0.72)', 'rgba(195,190,180,0.70)', 'rgba(205,200,190,0.70)');
+        // Headboard at North wall
+        drawBox3D(bxC - bedW / 2, bxC + bedW / 2, by1 - 0.14, by1, 0.45, 0.95, 'rgba(162,146,128,0.75)', 'rgba(140,125,108,0.75)', 'rgba(150,134,116,0.75)');
+      }
+    }
+
+    // 6. Light Shafts
+    if (state.showBeams) {
+      const beamColor = ev.sun.altDeg < 12 ? 'rgba(255, 198, 96, 0.11)' : 'rgba(255, 224, 128, 0.12)';
       const dx = -ev.sx, dy = -ev.sy, dz = -ev.sz;
-      const traceRay = (u, v) => {
-        let tMax = v / ev.sz;
-        if (dy > 1e-4) tMax = Math.min(tMax, D / dy);
-        if (dx < -1e-4) tMax = Math.min(tMax, (-halfW - u) / dx);
-        if (dx > 1e-4) tMax = Math.min(tMax, (halfW - u) / dx);
-        return [u + tMax * dx, tMax * dy, Math.max(0, v + tMax * dz)];
-      };
-      for (const wp of ev.windowPolys) {
-        for (let i = 0; i < wp.length; i++) {
-          const a = wp[i], b = wp[(i + 1) % wp.length];
-          fillPoly3D([[a[0], 0, a[1]], [b[0], 0, b[1]], traceRay(b[0], b[1]), traceRay(a[0], a[1])], beamColor, null);
+      for (const br of ev.bayResults) {
+        if (!br.windowPolys.length) continue;
+        const b = br.bay;
+        const traceRay = (u, v) => {
+          let tMax = v / ev.sz;
+          if (dy > 1e-4) tMax = Math.min(tMax, D / dy);
+          if (dx < -1e-4) tMax = Math.min(tMax, (b.x0 - u) / dx);
+          if (dx > 1e-4) tMax = Math.min(tMax, (b.x1 - u) / dx);
+          return [u + tMax * dx, tMax * dy, Math.max(0, v + tMax * dz)];
+        };
+        for (const wp of br.windowPolys) {
+          for (let i = 0; i < wp.length; i++) {
+            const a = wp[i], c = wp[(i + 1) % wp.length];
+            fillPoly3D([[a[0], 0, a[1]], [c[0], 0, c[1]], traceRay(c[0], c[1]), traceRay(a[0], a[1])], beamColor, null);
+          }
         }
       }
     }
 
-    // 6. Window Wall + Floor-to-ceiling glass
-    const winW = Math.min(state.winW, W - 0.1);
-    const wx0 = -winW / 2, wx1 = winW / 2;
+    // 7. South Window Wall across ALL 3 BAYS (almost all floor-to-ceiling glass!)
     const ws = Math.min(state.winSill, state.winTop - 0.2);
     const wt = Math.min(state.winTop, H - 0.05);
-    const frontAlpha = showFrontWall ? 0.88 : 0.34;
+    const frontAlpha = showFrontWall ? 0.85 : 0.34;
     const fCol = isDay ? `rgba(222, 217, 206, ${frontAlpha})` : `rgba(88, 96, 114, ${frontAlpha})`;
     const fStroke = 'rgba(130, 124, 112, 0.55)';
-    if (wx0 > -halfW) fillPoly3D([[-halfW,0,0],[wx0,0,0],[wx0,0,H],[-halfW,0,H]], fCol, fStroke, 1);
-    if (wx1 < halfW) fillPoly3D([[wx1,0,0],[halfW,0,0],[halfW,0,H],[wx1,0,H]], fCol, fStroke, 1);
-    if (ws > 0) fillPoly3D([[wx0,0,0],[wx1,0,0],[wx1,0,ws],[wx0,0,ws]], fCol, fStroke, 1);
-    if (wt < H) fillPoly3D([[wx0,0,wt],[wx1,0,wt],[wx1,0,H],[wx0,0,H]], fCol, fStroke, 1);
 
-    if (ev.shedShadowPoly && ev.shedExtraBlock) {
-      const shedOnWin = clipPolygonRect(ev.shedShadowPoly, wx0, wx1, ws, wt);
-      if (shedOnWin.length >= 3) fillPoly3D(shedOnWin.map(p => [p[0], -0.01, p[1]]), 'rgba(196, 60, 60, 0.30)', '#c43c3c', 1.4);
+    for (const b of bays) {
+      // Side piers, sill, header
+      if (b.wx0 > b.x0) fillPoly3D([[b.x0,0,0],[b.wx0,0,0],[b.wx0,0,H],[b.x0,0,H]], fCol, fStroke, 0.9);
+      if (b.wx1 < b.x1) fillPoly3D([[b.wx1,0,0],[b.x1,0,0],[b.x1,0,H],[b.wx1,0,H]], fCol, fStroke, 0.9);
+      if (ws > 0) fillPoly3D([[b.wx0,0,0],[b.wx1,0,0],[b.wx1,0,ws],[b.wx0,0,ws]], fCol, fStroke, 0.9);
+      if (wt < H) fillPoly3D([[b.wx0,0,wt],[b.wx1,0,wt],[b.wx1,0,H],[b.wx0,0,H]], fCol, fStroke, 0.9);
+
+      // Shed shadow highlight on window if hitting this bay
+      if (ev.shedShadowPoly && ev.anyShedExtraBlock) {
+        const sWin = clipPolygonRect(ev.shedShadowPoly, b.wx0, b.wx1, ws, wt);
+        if (sWin.length >= 3) fillPoly3D(sWin.map(p => [p[0], -0.015, p[1]]), 'rgba(196, 60, 60, 0.28)', '#c43c3c', 1.3);
+      }
+
+      // Glass pane + mullions
+      fillPoly3D([[b.wx0,0,ws],[b.wx1,0,ws],[b.wx1,0,wt],[b.wx0,0,wt]], 'rgba(160, 210, 245, 0.14)', '#4c7093', 1.8);
+      const panes = Math.max(2, Math.round((b.wx1 - b.wx0) / 1.15));
+      for (let i = 1; i < panes; i++) {
+        const mx = b.wx0 + (b.wx1 - b.wx0) * (i / panes);
+        line3D([mx, 0, ws], [mx, 0, wt], 'rgba(76, 112, 147, 0.42)', 1.1);
+      }
     }
 
-    fillPoly3D([[wx0,0,ws],[wx1,0,ws],[wx1,0,wt],[wx0,0,wt]], 'rgba(160, 210, 245, 0.15)', '#4c7093', 2);
-    const panes = Math.max(2, Math.round(winW / 0.95));
-    for (let i = 1; i < panes; i++) {
-      const mx = wx0 + (wx1 - wx0) * (i / panes);
-      line3D([mx, 0, ws], [mx, 0, wt], 'rgba(76, 112, 147, 0.45)', 1.2);
-    }
     if (state.overhang > 0.05) {
-      fillPoly3D([[-halfW,0,wt],[halfW,0,wt],[halfW,-state.overhang,wt],[-halfW,-state.overhang,wt]], 'rgba(180,174,162,0.45)', 'rgba(110,105,96,0.7)', 1.2);
+      fillPoly3D([[-halfW,0,wt],[halfW,0,wt],[halfW,-state.overhang,wt],[-halfW,-state.overhang,wt]], 'rgba(180,174,162,0.42)', 'rgba(110,105,96,0.68)', 1.1);
     }
 
     line3D([-halfW,0,H],[halfW,0,H],'rgba(140,134,122,0.45)',1);
@@ -1629,26 +1624,28 @@
     line3D([-halfW,0,H],[-halfW,D,H],'rgba(140,134,122,0.45)',1);
     line3D([halfW,0,H],[halfW,D,H],'rgba(140,134,122,0.45)',1);
 
-    // Key 3D Room Dimensions!
+    // 8. Key 3D Dimensions & Room Labels!
     if (state.showDims) {
-      // Room Height (3.5m)
-      dim3D([halfW + 0.15, D, 0], [halfW + 0.15, D, H], `本房 ${H.toFixed(1)}m`, '#3c4b5c');
-      // Room Depth (6.0m) along top-left or outer edge
-      dim3D([-halfW - 0.25, 0, 0.02], [-halfW - 0.25, D, 0.02], `房间深 ${D.toFixed(1)}m`, '#3c4b5c');
-      // Room Width (4.5m) along back top
-      dim3D([-halfW, D, H + 0.18], [halfW, D, H + 0.18], `面宽 ${W.toFixed(1)}m`, '#3c4b5c');
-      // Sunlight depth bar
-      if (ev.maxDepth > 0.1) {
-        dim3D([halfW + 0.32, 0, 0.04], [halfW + 0.32, ev.maxDepth, 0.04], `光照进深 ${ev.maxDepth.toFixed(2)}m`, '#c26c05');
+      // Total width & bay labels along back ceiling
+      dim3D([-halfW, D, H + 0.28], [halfW, D, H + 0.28], `南北同宽 ${W.toFixed(1)}m (西卧${(bays[0].x1-bays[0].x0).toFixed(1)} + 横厅${(bays[1].x1-bays[1].x0).toFixed(1)} + 东卧${(bays[2].x1-bays[2].x0).toFixed(1)})`, '#2c3e50');
+      dim3D([halfW + 0.22, D, 0], [halfW + 0.22, D, H], `高${H.toFixed(1)}m`, '#3c4b5c');
+      dim3D([-halfW - 0.3, 0, 0.03], [-halfW - 0.3, D, 0.03], `深${D.toFixed(1)}m`, '#3c4b5c');
+      if (ev.living.maxDepth > 0.1) {
+        dim3D([halfW + 0.38, 0, 0.04], [halfW + 0.38, ev.living.maxDepth, 0.04], `光照进深 ${ev.living.maxDepth.toFixed(2)}m`, '#c26c05');
+      }
+      // Subtle bay tags on back wall
+      for (const b of bays) {
+        const pt = project((b.x0 + b.x1) / 2, D - 0.1, H - 0.45);
+        drawTag(ctx, pt.x, pt.y, b.name, '#4e5968', 'rgba(255,255,255,0.82)', 'rgba(0,0,0,0.12)', w, h, 'bold 10px -apple-system, sans-serif');
       }
     }
 
     if (!drawExtFirst) drawExteriorSouth();
 
-    // Sun indicator arrow
+    // Sun ray direction indicator
     if (isDay) {
-      const sunOrigin = [0, -Math.max(1.2, state.overhang + 0.8), H * 0.85];
-      const sunTip = [sunOrigin[0] + ev.sx * 1.8, sunOrigin[1] + ev.sy * 1.8, sunOrigin[2] + ev.sz * 1.8];
+      const sunOrigin = [0, -Math.max(1.2, state.overhang + 0.8), H * 0.92];
+      const sunTip = [sunOrigin[0] + ev.sx * 2.0, sunOrigin[1] + ev.sy * 2.0, sunOrigin[2] + ev.sz * 2.0];
       const pO = project(...sunOrigin), pT = project(...sunTip);
       ctx.save();
       ctx.beginPath(); ctx.moveTo(pO.x, pO.y); ctx.lineTo(pT.x, pT.y);
@@ -1659,38 +1656,30 @@
       ctx.restore();
     }
 
-    // Top-left Orientation Pill (E / W / S / N indicator)
     drawTag(ctx, 74, 22, '← 西(W) · 东(E) →', '#4e5968', 'rgba(255,255,255,0.88)', 'rgba(28,34,43,0.12)', w, h);
 
     // Top-right HUD
     ctx.save();
     let hudText = '';
-    if (ev.windowPolys.length > 0) {
-      hudText = `☀️ 阳光进深 ${ev.maxDepth.toFixed(2)}m${ev.hitsBackWall ? ' (照至北墙!)' : ''}${ev.shedExtraBlock ? ' · ⚠️ 铁皮盒正在遮挡' : ''}`;
+    if (ev.living.windowPolys.length > 0) {
+      hudText = `☀️ 横厅进深 ${ev.living.maxDepth.toFixed(2)}m${ev.sofaLit ? ' · 照到沙发' : ''}${ev.tvWallLit ? ' · 电视墙有光' : ''}${ev.anyShedExtraBlock ? ' · ⚠️铁皮盒遮挡中' : ''}`;
     } else if (!ev.sunAboveHorizon) {
       hudText = '🌙 太阳已落山';
     } else if (!ev.sunFacingWindow) {
       hudText = '🧭 太阳位于窗后侧';
-    } else if (ev.shedExtraBlock) {
-      hudText = '🏗️ 被铁皮储物间完全遮挡';
-    } else if (ev.frontBlockedRatio > 0.98) {
-      hudText = '🏘️ 被南房主体完全遮挡';
     } else {
-      hudText = '🏠 被屋檐遮挡';
+      hudText = '🏘️ 当前南房/遮挡物挡住光线';
     }
     ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
     const tw = ctx.measureText(hudText).width + 20;
     const hx = Math.max(10, w - tw - 10), hy = 10;
-    ctx.fillStyle = 'rgba(255,255,255,0.9)';
-    ctx.strokeStyle = 'rgba(28,34,43,0.12)';
-    ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.strokeStyle = 'rgba(28,34,43,0.12)'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.roundRect(hx, hy, tw, 26, 8); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#1c222b';
-    ctx.fillText(hudText, hx + 10, hy + 17);
+    ctx.fillStyle = '#1c222b'; ctx.fillText(hudText, hx + 10, hy + 17);
     ctx.restore();
   }
 
-  // ===================== RENDER 2: PLAN VIEW (ROOM + E-W BAR OR FULL 1:1 SITE PLAN) =====================
+  // ===================== RENDER 2: 3-BAY PLAN VIEW =====================
   let planTransform = null;
 
   function drawPlan(ev) {
@@ -1699,29 +1688,28 @@
     ctx.fillStyle = '#fcfbf8';
     ctx.fillRect(0, 0, w, h);
 
-    if (state.planMode === 'site') {
-      drawSitePlan(ctx, ev, w, h);
-    } else {
-      drawRoomPlan(ctx, ev, w, h);
-    }
+    if (state.planMode === 'site') drawSitePlan(ctx, ev, w, h);
+    else drawRoomPlan(ctx, ev, w, h);
   }
 
   function drawRoomPlan(ctx, ev, w, h) {
-    const W = state.roomW, D = state.roomD;
-    const padL = 46, padR = 64, padT = 30, padB = 82;
+    const W = state.houseW, D = state.roomD, halfW = W / 2;
+    const bays = ev.bays;
+    const padL = 38, padR = 54, padT = 36, padB = 88;
     const scale = Math.min((w - padL - padR) / W, (h - padT - padB) / D);
     const ox = padL + (w - padL - padR - W * scale) / 2;
     const oy = padT + (h - padT - padB - D * scale) / 2;
-    const toPx = (x, y) => [ox + (x + W / 2) * scale, oy + (D - y) * scale];
+    const toPx = (x, y) => [ox + (x + halfW) * scale, oy + (D - y) * scale];
     planTransform = { ox, oy, scale, W, D };
 
+    // Heatmap background
     if (state.showHeat && floorHeatGrid) {
-      const { G, data } = floorHeatGrid;
-      const cw = (W * scale) / G, ch = (D * scale) / G;
-      for (let iy = 0; iy < G; iy++) {
-        for (let ix = 0; ix < G; ix++) {
-          ctx.fillStyle = heatColor(data[iy * G + ix]);
-          ctx.fillRect(ox + ix * cw, oy + (G - 1 - iy) * ch, cw + 0.6, ch + 0.6);
+      const { GX, GY, data } = floorHeatGrid;
+      const cw = (W * scale) / GX, ch = (D * scale) / GY;
+      for (let iy = 0; iy < GY; iy++) {
+        for (let ix = 0; ix < GX; ix++) {
+          ctx.fillStyle = heatColor(data[iy * GX + ix]);
+          ctx.fillRect(ox + ix * cw, oy + (GY - 1 - iy) * ch, cw + 0.6, ch + 0.6);
         }
       }
     } else {
@@ -1729,173 +1717,206 @@
       ctx.fillRect(ox, oy, W * scale, D * scale);
     }
 
-    ctx.fillStyle = 'rgba(43, 59, 78, 0.12)';
+    ctx.fillStyle = 'rgba(43, 59, 78, 0.11)';
     ctx.fillRect(ox, oy, W * scale, D * scale);
 
-    ctx.strokeStyle = 'rgba(28, 34, 43, 0.12)'; ctx.lineWidth = 1;
-    for (let x = Math.ceil(-W / 2); x <= Math.floor(W / 2); x++) {
+    // 1m Grid
+    ctx.strokeStyle = 'rgba(28, 34, 43, 0.10)'; ctx.lineWidth = 1;
+    for (let x = Math.ceil(-halfW); x <= Math.floor(halfW); x++) {
       const [px0, py0] = toPx(x, 0), [px1, py1] = toPx(x, D);
       ctx.beginPath(); ctx.moveTo(px0, py0); ctx.lineTo(px1, py1); ctx.stroke();
     }
     for (let y = 1; y < D; y++) {
-      const [px0, py0] = toPx(-W / 2, y), [px1, py1] = toPx(W / 2, y);
+      const [px0, py0] = toPx(-halfW, y), [px1, py1] = toPx(halfW, y);
       ctx.beginPath(); ctx.moveTo(px0, py0); ctx.lineTo(px1, py1); ctx.stroke();
     }
 
-    for (const poly of ev.floorPolys) {
-      ctx.beginPath();
-      poly.forEach((pt, i) => {
-        const [px, py] = toPx(pt[0], pt[1]);
-        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      });
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(255, 214, 92, 0.76)'; ctx.fill();
-      ctx.strokeStyle = '#d47b08'; ctx.lineWidth = 2; ctx.stroke();
-    }
-
-    ctx.strokeStyle = '#2c3542'; ctx.lineWidth = 3.5;
-    ctx.strokeRect(ox, oy, W * scale, D * scale);
-
-    const winW = Math.min(state.winW, W - 0.1);
-    const [wx0, wy] = toPx(-winW / 2, 0), [wx1] = toPx(winW / 2, 0);
-    ctx.strokeStyle = '#3b82b8'; ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.moveTo(wx0, wy); ctx.lineTo(wx1, wy); ctx.stroke();
-    ctx.strokeStyle = '#e8f4fc'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(wx0, wy); ctx.lineTo(wx1, wy); ctx.stroke();
-
-    // Dimension lines around room
-    drawDim2D(ctx, ox, oy - 13, ox + W * scale, oy - 13, `开间 ${W.toFixed(1)}m`, '#3c4b5c', w, h);
-    drawDim2D(ctx, wx0, wy + 13, wx1, wy + 13, `大落地窗 ${winW.toFixed(1)}m`, '#2f6699', w, h);
-
-    // Depth ticks on left
-    ctx.textAlign = 'right'; ctx.font = '10.5px -apple-system, sans-serif';
-    for (let y = 0; y <= Math.floor(D); y++) {
-      const [, py] = toPx(-W / 2, y);
-      ctx.fillStyle = '#7b8594';
-      ctx.fillText(`${y}m`, ox - 8, py + 3.5);
-    }
-
-    // Live depth bar on right
-    const rx = ox + W * scale + 12;
-    if (ev.maxDepth > 0.05) {
-      const [, py0] = toPx(0, 0);
-      const [, pyMin] = toPx(0, ev.minDepth);
-      const [, pyMax] = toPx(0, ev.maxDepth);
-      if (ev.minDepth > 0.12) {
-        ctx.strokeStyle = '#5c6e84'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(rx, py0); ctx.lineTo(rx, pyMin); ctx.stroke();
+    // Live sunlit floor polygons for ALL 3 BAYS
+    for (const br of ev.bayResults) {
+      for (const poly of br.floorPolys) {
+        ctx.beginPath();
+        poly.forEach((pt, i) => {
+          const [px, py] = toPx(pt[0], pt[1]);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(255, 214, 92, 0.76)'; ctx.fill();
+        ctx.strokeStyle = '#d47b08'; ctx.lineWidth = 1.8; ctx.stroke();
       }
-      drawDim2D(ctx, rx, py0, rx, pyMax, `${ev.maxDepth.toFixed(1)}m`, '#c26c05', w, h);
     }
 
-    // Bottom East-West Relative Alignment Strip showing Tin Shed position vs Window!
-    const barY = h - 42;
-    const barL = 22, barR = w - 22, barW = barR - barL;
-    const spanX = 32; // -16m to +16m
-    const mapEW = x => barL + ((x + spanX / 2) / spanX) * barW;
+    // Furniture in Plan View (North-South Sofa facing West + Coffee Table + West Wall TV + Bedroom Beds!)
+    if (state.showFurn) {
+      const liv = bays[1];
+      const sofaY0 = Math.max(1.2, D * 0.24), sofaY1 = Math.min(D - 0.8, sofaY0 + 3.0);
+      const sofaX1 = liv.x1 - 0.65, sofaX0 = sofaX1 - 0.95;
 
-    ctx.fillStyle = '#f1f4f8';
-    ctx.strokeStyle = '#d3dce6';
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.roundRect(barL, barY, barW, 30, 6); ctx.fill(); ctx.stroke();
+      // Sofa body
+      const [sx0, sy1] = toPx(sofaX0, sofaY1), [sx1, sy0] = toPx(sofaX1, sofaY0);
+      ctx.fillStyle = 'rgba(104, 122, 142, 0.55)'; ctx.strokeStyle = '#3b4e63'; ctx.lineWidth = 1.4;
+      ctx.fillRect(sx0, sy1, sx1 - sx0, sy0 - sy1);
+      ctx.strokeRect(sx0, sy1, sx1 - sx0, sy0 - sy1);
+      // Backrest bar on EAST edge
+      const [bx0] = toPx(sofaX1 - 0.24, sofaY1);
+      ctx.fillStyle = 'rgba(72, 90, 110, 0.75)';
+      ctx.fillRect(bx0, sy1, sx1 - bx0, sy0 - sy1);
+      // Facing West arrow
+      const sMidY = (sy1 + sy0) / 2;
+      ctx.fillStyle = '#1f364d'; ctx.font = 'bold 9.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('沙发', (sx0 + bx0) / 2, sMidY - 3);
+      ctx.fillText('←朝西', (sx0 + bx0) / 2, sMidY + 8);
 
-    // Center line
-    const midX = mapEW(0);
-    ctx.strokeStyle = '#b4c0ce'; ctx.setLineDash([2, 2]);
-    ctx.beginPath(); ctx.moveTo(midX, barY); ctx.lineTo(midX, barY + 30); ctx.stroke();
+      // Coffee table
+      const ctX1 = sofaX0 - 0.45, ctX0 = ctX1 - 0.65;
+      const [cx0, cy1] = toPx(ctX0, sofaY1 - 0.45), [cx1, cy0] = toPx(ctX1, sofaY0 + 0.45);
+      ctx.fillStyle = 'rgba(176, 144, 106, 0.55)'; ctx.strokeStyle = '#8a6b48'; ctx.lineWidth = 1.1;
+      ctx.fillRect(cx0, cy1, cx1 - cx0, cy0 - cy1); ctx.strokeRect(cx0, cy1, cx1 - cx0, cy0 - cy1);
+
+      // TV Console + TV on WEST partition wall!
+      const [tx0, ty1] = toPx(liv.x0 + 0.04, sofaY1 - 0.35), [tx1, ty0] = toPx(liv.x0 + 0.42, sofaY0 + 0.35);
+      ctx.fillStyle = 'rgba(138, 118, 94, 0.65)'; ctx.fillRect(tx0, ty1, tx1 - tx0, ty0 - ty1);
+      ctx.fillStyle = '#1c222b';
+      ctx.fillRect(tx0 + 1, ty1 + 6, 3.5, Math.max(8, (ty0 - ty1) - 12));
+      ctx.fillStyle = '#1c222b'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('TV', tx1 + 2, (ty1 + ty0) / 2 + 3);
+
+      // Beds in West & East bedrooms
+      for (const b of [bays[0], bays[2]]) {
+        const bedW = Math.min(1.8, (b.x1 - b.x0) - 0.9);
+        const bxC = (b.x0 + b.x1) / 2;
+        const by1 = D - 0.35, by0 = Math.max(1.8, by1 - 2.1);
+        const [px0, py1] = toPx(bxC - bedW / 2, by1), [px1, py0] = toPx(bxC + bedW / 2, by0);
+        ctx.fillStyle = 'rgba(245, 243, 238, 0.72)'; ctx.strokeStyle = '#7e8999'; ctx.lineWidth = 1.2;
+        ctx.fillRect(px0, py1, px1 - px0, py0 - py1); ctx.strokeRect(px0, py1, px1 - px0, py0 - py1);
+        ctx.fillStyle = '#616b78'; ctx.font = '9.5px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('床', (px0 + px1) / 2, (py1 + py0) / 2 + 3);
+      }
+    }
+
+    // Outer walls + 2 interior partition walls
+    ctx.strokeStyle = '#2c3542'; ctx.lineWidth = 3.2;
+    ctx.strokeRect(ox, oy, W * scale, D * scale);
+    for (const pxVal of [bays[1].x0, bays[1].x1]) {
+      const [px, py0] = toPx(pxVal, 0), [, pyD] = toPx(pxVal, D);
+      ctx.beginPath(); ctx.moveTo(px, py0); ctx.lineTo(px, pyD); ctx.stroke();
+    }
+
+    // Floor-to-ceiling windows on south wall for all 3 bays
+    for (const b of bays) {
+      const [wx0, wy] = toPx(b.wx0, 0), [wx1] = toPx(b.wx1, 0);
+      ctx.strokeStyle = '#2f6699'; ctx.lineWidth = 5.5;
+      ctx.beginPath(); ctx.moveTo(wx0, wy); ctx.lineTo(wx1, wy); ctx.stroke();
+      ctx.strokeStyle = '#e8f4fc'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(wx0, wy); ctx.lineTo(wx1, wy); ctx.stroke();
+    }
+
+    // Top bay dimension bars!
+    for (const b of bays) {
+      const [x0] = toPx(b.x0, D), [x1] = toPx(b.x1, D);
+      drawDim2D(ctx, x0, oy - 13, x1, oy - 13, `${b.name} ${(b.x1 - b.x0).toFixed(1)}m`, '#3c4b5c', w, h);
+    }
+
+    // Left depth ticks
+    ctx.textAlign = 'right'; ctx.font = '10px -apple-system, sans-serif';
+    for (let y = 0; y <= Math.floor(D); y += 2) {
+      const [, py] = toPx(-halfW, y);
+      ctx.fillStyle = '#7b8594'; ctx.fillText(`${y}m`, ox - 6, py + 3.5);
+    }
+
+    // Right live living-room depth dimension
+    const rx = ox + W * scale + 12;
+    if (ev.living.maxDepth > 0.05) {
+      const [, py0] = toPx(0, 0), [, pyMax] = toPx(0, ev.living.maxDepth);
+      drawDim2D(ctx, rx, py0, rx, pyMax, `${ev.living.maxDepth.toFixed(1)}m`, '#c26c05', w, h);
+    }
+
+    // === 1:1 Horizontally Aligned South House & Tin Shed East-West Bar right below! ===
+    const barY = oy + D * scale + 26;
+    const barH = 34;
+    const fW = getEffFrontWidth(state);
+    const [fx0] = toPx(state.frontOffset - fW / 2, 0), [fx1] = toPx(state.frontOffset + fW / 2, 0);
+
+    // Spacing label between north house & south bar
+    ctx.fillStyle = '#1f4f7a'; ctx.font = 'bold 10px -apple-system, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`↕ 间距 ${state.frontDist.toFixed(1)}m (南北同宽 ${fW.toFixed(1)}m · 1:1 东西对齐) ↕`, ox + W * scale / 2, barY - 7);
+
+    // South roof strip
+    ctx.fillStyle = '#e5e2d9'; ctx.strokeStyle = '#8b95a3'; ctx.lineWidth = 1.4;
+    ctx.fillRect(fx0, barY, fx1 - fx0, barH);
+    ctx.strokeRect(fx0, barY, fx1 - fx0, barH);
+
+    // Centerline tick
+    const [midX] = toPx(0, 0);
+    ctx.strokeStyle = '#9aa6b5'; ctx.setLineDash([2, 2]);
+    ctx.beginPath(); ctx.moveTo(midX, barY); ctx.lineTo(midX, barY + barH); ctx.stroke();
     ctx.setLineDash([]);
 
-    // Our window footprint on strip
-    const wL = mapEW(-winW / 2), wR = mapEW(winW / 2);
-    ctx.fillStyle = 'rgba(47, 102, 153, 0.28)';
-    ctx.fillRect(wL, barY + 2, wR - wL, 9);
-    ctx.strokeStyle = '#2f6699'; ctx.lineWidth = 1.5;
-    ctx.strokeRect(wL, barY + 2, wR - wL, 9);
-
-    // Tin shed footprint on strip
     if (state.frontEnabled && state.shedEnabled) {
-      const sL = mapEW(state.shedOffset - state.shedWidth / 2);
-      const sR = mapEW(state.shedOffset + state.shedWidth / 2);
-      ctx.fillStyle = '#4a637c';
-      ctx.fillRect(sL, barY + 15, Math.max(4, sR - sL), 11);
-      ctx.fillStyle = '#2d465e';
-      ctx.font = 'bold 10px -apple-system, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(`铁皮盒东西标尺 (宽${state.shedWidth.toFixed(1)}m · ${state.shedOffset === 0 ? '正对' : (state.shedOffset > 0 ? '偏东'+state.shedOffset+'m' : '偏西'+(-state.shedOffset)+'m')})`, barL + 4, barY - 5);
+      const [sL] = toPx(state.shedOffset - state.shedWidth / 2, 0);
+      const [sR] = toPx(state.shedOffset + state.shedWidth / 2, 0);
+      ctx.fillStyle = '#4a637c'; ctx.strokeStyle = '#243a50'; ctx.lineWidth = 1.6;
+      ctx.fillRect(sL, barY + 9, Math.max(6, sR - sL), barH - 13);
+      ctx.strokeRect(sL, barY + 9, Math.max(6, sR - sL), barH - 13);
+      drawTag(ctx, (sL + sR) / 2, barY + barH + 10, `铁皮盒 宽${state.shedWidth.toFixed(1)}m (${state.shedOffset === 0 ? '正中' : (state.shedOffset > 0 ? '偏东'+state.shedOffset+'m' : '偏西'+(-state.shedOffset)+'m')})`, '#243a50', 'rgba(237,242,247,0.95)', '#4a637c', w, h);
     } else {
-      ctx.fillStyle = '#7b8594'; ctx.font = '10px -apple-system, sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText('铁皮储物间已关闭', barL + 4, barY - 5);
+      ctx.fillStyle = '#7b8594'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('铁皮储物间已关闭', ox + W * scale / 2, barY + 21);
     }
-    ctx.fillStyle = '#7b8594'; ctx.font = '9.5px sans-serif';
-    ctx.textAlign = 'left'; ctx.fillText('←西', barL + 4, barY + 24);
-    ctx.textAlign = 'right'; ctx.fillText('东→', barR - 4, barY + 24);
 
     // Compass rose
-    const crX = w - 24, crY = 24, crR = 14;
+    const crX = w - 22, crY = 22, crR = 13;
     const northAngle = (state.facing - 180) * DEG;
     ctx.save();
     ctx.translate(crX, crY);
     ctx.beginPath(); ctx.arc(0, 0, crR, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fill();
-    ctx.strokeStyle = '#d3cbbd'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fill(); ctx.strokeStyle = '#d3cbbd'; ctx.lineWidth = 1; ctx.stroke();
     ctx.rotate(-northAngle);
     ctx.beginPath(); ctx.moveTo(0, -crR + 2); ctx.lineTo(3.5, 2); ctx.lineTo(-3.5, 2); ctx.closePath();
     ctx.fillStyle = '#c43c3c'; ctx.fill();
-    ctx.font = 'bold 8.5px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('N', 0, -crR - 2);
+    ctx.font = 'bold 8.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('N', 0, -crR - 2);
     ctx.restore();
   }
 
   function drawSitePlan(ctx, ev, w, h) {
-    planTransform = null; // disable room heatmap hover in site mode
-    const W = state.roomW, D = state.roomD;
+    planTransform = null;
+    const W = state.houseW, D = state.roomD, halfW = W / 2;
+    const fW = getEffFrontWidth(state);
     const byNorth = -state.frontDist;
     const bDepth = Math.max(5.5, state.shedSetback + state.shedDepth + 0.8);
     const bySouth = byNorth - bDepth;
-    const halfSpanX = Math.max(W / 2 + 2.5, Math.abs(state.shedOffset) + state.shedWidth / 2 + 2.5, Math.min(state.frontWidth / 2, 11));
+    const halfSpanX = Math.max(halfW, fW / 2, Math.abs(state.shedOffset) + state.shedWidth / 2) + 1.5;
     const minX = -halfSpanX, maxX = halfSpanX;
-    const minY = bySouth - 0.5, maxY = D + 0.8;
+    const minY = bySouth - 0.6, maxY = D + 0.8;
 
-    const pad = 28;
+    const pad = 26;
     const scale = Math.min((w - pad * 2) / (maxX - minX), (h - pad * 2 - 14) / (maxY - minY));
     const ox = (w - (maxX - minX) * scale) / 2;
     const oy = pad + 10 + (h - pad * 2 - 14 - (maxY - minY) * scale) / 2;
     const toPx = (x, y) => [ox + (x - minX) * scale, oy + (maxY - y) * scale];
 
     ctx.fillStyle = '#4a5564'; ctx.font = 'bold 11px -apple-system, sans-serif';
-    ctx.fillText('1:1 总平面俯视图 (北上南下 · 直观查看铁皮盒东西错位与影子方向)', 10, 16);
+    ctx.fillText('1:1 总平面俯视图 (南北同宽 · 直观查看2×4m铁皮盒影子落点)', 10, 16);
 
-    // South Building footprint
     if (state.frontEnabled) {
-      const fHalf = Math.min(state.frontWidth / 2, halfSpanX - 0.4);
-      const [fx0, fyN] = toPx(state.frontOffset - fHalf, byNorth);
-      const [fx1, fyS] = toPx(state.frontOffset + fHalf, bySouth);
+      const [fx0, fyN] = toPx(state.frontOffset - fW / 2, byNorth);
+      const [fx1, fyS] = toPx(state.frontOffset + fW / 2, bySouth);
       ctx.fillStyle = '#e0ddd4'; ctx.strokeStyle = '#7e8999'; ctx.lineWidth = 1.5;
-      ctx.fillRect(fx0, fyN, fx1 - fx0, fyS - fyN);
-      ctx.strokeRect(fx0, fyN, fx1 - fx0, fyS - fyN);
-      drawTag(ctx, (fx0 + fx1) / 2, fyS - 10, `南房 (高${state.frontHeight.toFixed(1)}m)`, '#4e5968', 'rgba(255,255,255,0.85)', '#bbb', w, h);
+      ctx.fillRect(fx0, fyN, fx1 - fx0, fyS - fyN); ctx.strokeRect(fx0, fyN, fx1 - fx0, fyS - fyN);
+      drawTag(ctx, (fx0 + fx1) / 2, fyS - 10, `南侧建筑 宽${fW.toFixed(1)}m · 高${state.frontHeight.toFixed(1)}m`, '#4e5968', 'rgba(255,255,255,0.88)', '#bbb', w, h);
 
-      // Shed + its live ground/roof shadow direction!
       if (state.shedEnabled) {
-        const syN = byNorth - state.shedSetback;
-        const syS = syN - state.shedDepth;
-        const sx0 = state.shedOffset - state.shedWidth / 2;
-        const sx1 = state.shedOffset + state.shedWidth / 2;
+        const syN = byNorth - state.shedSetback, syS = syN - state.shedDepth;
+        const sx0 = state.shedOffset - state.shedWidth / 2, sx1 = state.shedOffset + state.shedWidth / 2;
 
-        // Project shed shadow onto ground z=0 (or z=0.5m) to show where the shadow shoots!
         if (ev.sun.altDeg > 1 && ev.sz > 0.02) {
           const castG = (vx, vy, vz) => [vx - (vz / ev.sz) * ev.sx, vy - (vz / ev.sz) * ev.sy];
           const sPts = [];
           for (const vx of [sx0, sx1]) for (const vy of [syS, syN]) {
-            sPts.push([vx, vy]);
-            sPts.push(castG(vx, vy, state.frontHeight + state.shedHeight));
+            sPts.push([vx, vy]); sPts.push(castG(vx, vy, state.frontHeight + state.shedHeight));
           }
           const hull = convexHullCCW(sPts);
           ctx.beginPath();
-          hull.forEach((p, i) => {
-            const [px, py] = toPx(p[0], p[1]);
-            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-          });
+          hull.forEach((p, i) => { const [px, py] = toPx(p[0], p[1]); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
           ctx.closePath();
           ctx.fillStyle = 'rgba(196, 60, 60, 0.22)'; ctx.fill();
           ctx.strokeStyle = 'rgba(196, 60, 60, 0.55)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.stroke(); ctx.setLineDash([]);
@@ -1903,51 +1924,41 @@
 
         const [px0, pyN] = toPx(sx0, syN), [px1, pyS] = toPx(sx1, syS);
         ctx.fillStyle = '#536d87'; ctx.strokeStyle = '#273a4e'; ctx.lineWidth = 1.8;
-        ctx.fillRect(px0, pyN, px1 - px0, pyS - pyN);
-        ctx.strokeRect(px0, pyN, px1 - px0, pyS - pyN);
+        ctx.fillRect(px0, pyN, px1 - px0, pyS - pyN); ctx.strokeRect(px0, pyN, px1 - px0, pyS - pyN);
 
-        // Dimension lines: setback & offset
         const [rx, ryRoofN] = toPx(state.shedOffset, byNorth);
         drawDim2D(ctx, rx, ryRoofN, rx, pyN, `退${state.shedSetback.toFixed(1)}m`, '#2c4a66', w, h);
-        if (Math.abs(state.shedOffset) >= 0.5) {
-          const [cx0] = toPx(0, syN);
-          drawDim2D(ctx, cx0, (pyN + pyS) / 2, (px0 + px1) / 2, (pyN + pyS) / 2, state.shedOffset > 0 ? `偏东${state.shedOffset}m` : `偏西${-state.shedOffset}m`, '#c43c3c', w, h);
-        }
       }
 
-      // Spacing dimension line
-      const [dxP, dy0] = toPx(W / 2 + 0.8, 0), [, dyN] = toPx(W / 2 + 0.8, byNorth);
+      const [dxP, dy0] = toPx(halfW + 0.6, 0), [, dyN] = toPx(halfW + 0.6, byNorth);
       drawDim2D(ctx, dxP, dy0, dxP, dyN, `间距 ${state.frontDist.toFixed(1)}m`, '#1f4f7a', w, h);
     }
 
-    // Our Room footprint
-    const [rx0, ryD] = toPx(-W / 2, D), [rx1, ry0] = toPx(W / 2, 0);
+    // North 3-Bay House
+    const [rx0, ryD] = toPx(-halfW, D), [rx1, ry0] = toPx(halfW, 0);
     ctx.fillStyle = '#ece9e1'; ctx.strokeStyle = '#2c3542'; ctx.lineWidth = 2.2;
-    ctx.fillRect(rx0, ryD, rx1 - rx0, ry0 - ryD);
-    ctx.strokeRect(rx0, ryD, rx1 - rx0, ry0 - ryD);
+    ctx.fillRect(rx0, ryD, rx1 - rx0, ry0 - ryD); ctx.strokeRect(rx0, ryD, rx1 - rx0, ry0 - ryD);
 
-    // Live sunlit floor inside room
-    for (const poly of ev.floorPolys) {
-      ctx.beginPath();
-      poly.forEach((pt, i) => {
-        const [px, py] = toPx(pt[0], pt[1]);
-        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      });
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(255, 214, 92, 0.82)'; ctx.fill();
-      ctx.strokeStyle = '#d47b08'; ctx.lineWidth = 1.5; ctx.stroke();
+    for (const br of ev.bayResults) {
+      for (const poly of br.floorPolys) {
+        ctx.beginPath();
+        poly.forEach((pt, i) => { const [px, py] = toPx(pt[0], pt[1]); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(255, 214, 92, 0.84)'; ctx.fill();
+        ctx.strokeStyle = '#d47b08'; ctx.lineWidth = 1.2; ctx.stroke();
+      }
     }
 
-    // Window highlight
-    const winW = Math.min(state.winW, W - 0.1);
-    const [wx0] = toPx(-winW / 2, 0), [wx1] = toPx(winW / 2, 0);
-    ctx.strokeStyle = '#2f6699'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(wx0, ry0); ctx.lineTo(wx1, ry0); ctx.stroke();
-
-    drawTag(ctx, (rx0 + rx1) / 2, ryD - 9, `本房 ${W.toFixed(1)}×${D.toFixed(1)}m`, '#1c222b', 'rgba(255,255,255,0.9)', '#999', w, h);
+    // Partition walls
+    for (const pxVal of [ev.bays[1].x0, ev.bays[1].x1]) {
+      const [px] = toPx(pxVal, 0);
+      ctx.strokeStyle = '#2c3542'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(px, ry0); ctx.lineTo(px, ryD); ctx.stroke();
+    }
+    drawTag(ctx, (rx0 + rx1) / 2, ryD - 9, `北房三开间 宽${W.toFixed(1)}×深${D.toFixed(1)}m`, '#1c222b', 'rgba(255,255,255,0.92)', '#999', w, h);
   }
 
-  // ===================== RENDER 3: TWO-TIER CROSS-SECTION VIEW WITH FULL DIMENSIONS =====================
+  // ===================== RENDER 3: TWO-TIER CROSS-SECTION VIEW =====================
   function drawSection(ev) {
     const canvas = document.getElementById('canvasSection');
     const { ctx, w, h } = setupCanvas(canvas);
@@ -1971,9 +1982,7 @@
     ctx.translate(ox, oy);
     const padL = 44, padR = 44, padT = 32, padB = 34;
 
-    const myElev = (state.myFloor - 1) * state.storyH;
-    const myBldgH = myElev + state.roomH;
-    const roofH = state.frontHeight;
+    const myBldgH = state.roomH, roofH = state.frontHeight;
     const totalFrontH = state.shedEnabled ? (roofH + state.shedHeight) : roofH;
     const maxH = Math.max(myBldgH, totalFrontH, 5.5) * 1.18;
 
@@ -1984,13 +1993,11 @@
     const scale = Math.min((w - padL - padR) / totalX, (h - padT - padB) / maxH);
     const groundY = h - padB;
     const startX = padL + (w - padL - padR - totalX * scale) / 2;
-
     const southNorthX = startX + southDepth * scale;
     const myWinX = southNorthX + state.frontDist * scale;
     const myBackX = myWinX + myDepth * scale;
 
-    ctx.fillStyle = '#4a5564';
-    ctx.font = 'bold 11px -apple-system, sans-serif';
+    ctx.fillStyle = '#4a5564'; ctx.font = 'bold 11px -apple-system, sans-serif';
     ctx.fillText('南北遮挡剖面 (左南 → 右北 · 关键尺寸标注)', 10, 16);
 
     ctx.strokeStyle = '#9aa3af'; ctx.lineWidth = 1.5;
@@ -2004,56 +2011,37 @@
       ctx.fillStyle = '#dcd9d0'; ctx.strokeStyle = '#7e8999'; ctx.lineWidth = 1.3;
       ctx.fillRect(startX, roofY, southDepth * scale, roofH * scale);
       ctx.strokeRect(startX, roofY, southDepth * scale, roofH * scale);
-
-      // South Building Height Dimension Bar (left side!)
       drawDim2D(ctx, startX - 10, groundY, startX - 10, roofY, `${roofH.toFixed(1)}m`, '#4e5968', w, h);
 
       if (state.shedEnabled) {
-        const swPx = state.shedDepth * scale;
-        const sx = shedNorthX - swPx;
+        const swPx = state.shedDepth * scale, sx = shedNorthX - swPx;
         ctx.fillStyle = '#6c8299'; ctx.strokeStyle = '#384c61'; ctx.lineWidth = 1.3;
         ctx.fillRect(sx, shedTopY, swPx, state.shedHeight * scale);
         ctx.strokeRect(sx, shedTopY, swPx, state.shedHeight * scale);
-
         ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1;
         for (let rx = sx + 4; rx < shedNorthX - 2; rx += 5) {
           ctx.beginPath(); ctx.moveTo(rx, shedTopY + 1); ctx.lineTo(rx, roofY - 1); ctx.stroke();
         }
-
-        // Shed Height dimension bar
         drawDim2D(ctx, sx - 9, roofY, sx - 9, shedTopY, `${state.shedHeight.toFixed(1)}m`, '#2c4a66', w, h);
-        // Shed Depth dimension bar above shed
         drawDim2D(ctx, sx, shedTopY - 10, shedNorthX, shedTopY - 10, `深${state.shedDepth.toFixed(1)}m`, '#2c4a66', w, h);
-        // Setback dimension bar on south roof!
-        if (state.shedSetback > 0.3) {
-          drawDim2D(ctx, shedNorthX, roofY - 10, southNorthX, roofY - 10, `退${state.shedSetback.toFixed(1)}m`, '#2c4a66', w, h);
-        }
+        if (state.shedSetback > 0.3) drawDim2D(ctx, shedNorthX, roofY - 10, southNorthX, roofY - 10, `退${state.shedSetback.toFixed(1)}m`, '#2c4a66', w, h);
       }
     }
 
-    // My House
     const myTopY = groundY - myBldgH * scale;
     ctx.fillStyle = '#f2efe7'; ctx.strokeStyle = '#525d6b'; ctx.lineWidth = 1.3;
     ctx.fillRect(myWinX, myTopY, myDepth * scale, myBldgH * scale);
     ctx.strokeRect(myWinX, myTopY, myDepth * scale, myBldgH * scale);
-
-    // My Building Height Dimension Bar (right side!)
     drawDim2D(ctx, myBackX + 10, groundY, myBackX + 10, myTopY, `${state.roomH.toFixed(1)}m`, '#1f4f7a', w, h);
 
-    // Floor-to-ceiling window
-    const myFlY = groundY - myElev * scale;
-    const wsY = myFlY - state.winSill * scale;
-    const wtY = myFlY - state.winTop * scale;
     ctx.strokeStyle = '#2f6699'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(myWinX, wsY); ctx.lineTo(myWinX, wtY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(myWinX, groundY - state.winSill * scale); ctx.lineTo(myWinX, groundY - state.winTop * scale); ctx.stroke();
 
-    // Spacing dimension bar at ground!
     drawDim2D(ctx, southNorthX, groundY + 15, myWinX, groundY + 15, `间距 ${state.frontDist.toFixed(1)}m`, '#1f4f7a', w, h);
     ctx.fillStyle = '#525d6b'; ctx.font = '10.5px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('南侧建筑', startX + (southDepth * scale) / 2, groundY + 26);
-    ctx.fillText('本房(大落地窗)', myWinX + (myDepth * scale) / 2, groundY + 26);
+    ctx.fillText('南房', startX + (southDepth * scale) / 2, groundY + 26);
+    ctx.fillText('北房(大落地窗)', myWinX + (myDepth * scale) / 2, groundY + 26);
 
-    // Sightlines
     if (ev.sunFacingWindow && state.frontEnabled) {
       const tanProf = ev.sz / (-ev.sy);
       const roofHitY = roofY + (state.frontDist * scale) * tanProf;
@@ -2064,32 +2052,25 @@
 
       ctx.beginPath();
       ctx.moveTo(southNorthX, roofY);
-      if (roofHitY <= groundY) {
-        ctx.lineTo(myWinX, roofHitY); ctx.lineTo(myWinX, groundY);
-      } else {
-        ctx.lineTo(Math.min(myWinX, southNorthX + (groundY - roofY) / Math.max(0.01, tanProf)), groundY);
-      }
+      if (roofHitY <= groundY) { ctx.lineTo(myWinX, roofHitY); ctx.lineTo(myWinX, groundY); }
+      else ctx.lineTo(Math.min(myWinX, southNorthX + (groundY - roofY) / Math.max(0.01, tanProf)), groundY);
       ctx.lineTo(southNorthX, groundY); ctx.closePath();
       ctx.fillStyle = 'rgba(43, 59, 78, 0.14)'; ctx.fill();
 
       if (state.shedEnabled) {
         const shedHitY = shedTopY + ((state.frontDist + state.shedSetback) * scale) * tanProf;
-        const shedHitsUs = ev.shedExtraBlock;
+        const shedHitsUs = ev.anyShedExtraBlock;
         ctx.beginPath();
         ctx.moveTo(shedNorthX - 14, shedTopY - 14 * tanProf);
         ctx.lineTo(myWinX, Math.min(groundY, shedHitY));
         ctx.strokeStyle = shedHitsUs ? '#c43c3c' : 'rgba(93, 115, 138, 0.5)';
         ctx.lineWidth = shedHitsUs ? 2.2 : 1.2;
         ctx.setLineDash(shedHitsUs ? [] : [3, 3]); ctx.stroke(); ctx.setLineDash([]);
-
         if (shedHitsUs && shedHitY < roofHitY) {
           ctx.beginPath();
-          ctx.moveTo(shedNorthX, shedTopY);
-          ctx.lineTo(myWinX, Math.min(groundY, shedHitY));
-          ctx.lineTo(myWinX, Math.min(groundY, roofHitY));
-          ctx.lineTo(southNorthX, roofY);
-          ctx.closePath();
-          ctx.fillStyle = 'rgba(196, 60, 60, 0.18)'; ctx.fill();
+          ctx.moveTo(shedNorthX, shedTopY); ctx.lineTo(myWinX, Math.min(groundY, shedHitY));
+          ctx.lineTo(myWinX, Math.min(groundY, roofHitY)); ctx.lineTo(southNorthX, roofY);
+          ctx.closePath(); ctx.fillStyle = 'rgba(196, 60, 60, 0.18)'; ctx.fill();
         }
       }
     }
@@ -2110,17 +2091,25 @@
     const ceilY = floorY - H * scale;
 
     ctx.fillStyle = '#4a5564'; ctx.font = 'bold 11px -apple-system, sans-serif';
-    ctx.fillText(`室内进深剖面 (剖面角 ${ev.profileAltDeg.toFixed(1)}° · 南房墙面阴影高 ${Math.max(0, ev.roofShadowZ).toFixed(2)}m)`, 10, 15);
+    ctx.fillText(`横厅进深剖面 (剖面角 ${ev.profileAltDeg.toFixed(1)}° · 南墙阴影高 ${Math.max(0, ev.roofShadowZ).toFixed(2)}m)`, 10, 15);
 
     ctx.fillStyle = '#ece9e1';
     ctx.fillRect(winX, ceilY, D * scale, H * scale);
 
+    // Draw sofa side silhouette in living room section!
+    if (state.showFurn) {
+      const sy0 = Math.max(1.2, D * 0.24), sy1 = Math.min(D - 0.8, sy0 + 3.0);
+      ctx.fillStyle = 'rgba(104, 122, 142, 0.32)';
+      ctx.fillRect(winX + sy0 * scale, floorY - 0.82 * scale, (sy1 - sy0) * scale, 0.82 * scale);
+      ctx.fillStyle = '#4a5d70'; ctx.font = '9.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('南北沙发区', winX + ((sy0 + sy1) / 2) * scale, floorY - 0.9 * scale);
+    }
+
     let nearX = winX, farX = winX;
-    if (ev.windowPolys.length > 0) {
+    const liv = ev.living;
+    if (liv.windowPolys.length > 0) {
       let minV = Infinity, maxV = -Infinity;
-      for (const wp of ev.windowPolys) {
-        for (const p of wp) { if (p[1] < minV) minV = p[1]; if (p[1] > maxV) maxV = p[1]; }
-      }
+      for (const wp of liv.windowPolys) for (const p of wp) { if (p[1] < minV) minV = p[1]; if (p[1] > maxV) maxV = p[1]; }
       const tanProf = ev.sz / (-ev.sy);
       const rayEnd = (v) => {
         const yFloor = v / tanProf;
@@ -2130,13 +2119,10 @@
       const pTopEnd = rayEnd(maxV), pBotEnd = rayEnd(minV);
 
       ctx.beginPath();
-      ctx.moveTo(winX, floorY - maxV * scale);
-      ctx.lineTo(pTopEnd[0], pTopEnd[1]);
+      ctx.moveTo(winX, floorY - maxV * scale); ctx.lineTo(pTopEnd[0], pTopEnd[1]);
       if (pTopEnd[0] === backX && pBotEnd[1] === floorY) ctx.lineTo(backX, floorY);
-      ctx.lineTo(pBotEnd[0], pBotEnd[1]);
-      ctx.lineTo(winX, floorY - minV * scale);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(255, 214, 92, 0.48)'; ctx.fill();
+      ctx.lineTo(pBotEnd[0], pBotEnd[1]); ctx.lineTo(winX, floorY - minV * scale); ctx.closePath();
+      ctx.fillStyle = 'rgba(255, 214, 92, 0.46)'; ctx.fill();
 
       ctx.strokeStyle = '#e58e19'; ctx.lineWidth = 1.6;
       ctx.beginPath();
@@ -2146,48 +2132,33 @@
 
       nearX = Math.min(backX, winX + (minV / tanProf) * scale);
       farX = Math.min(backX, winX + (maxV / tanProf) * scale);
-      if (farX > nearX) {
-        ctx.strokeStyle = '#e58e19'; ctx.lineWidth = 5;
-        ctx.beginPath(); ctx.moveTo(nearX, floorY); ctx.lineTo(farX, floorY); ctx.stroke();
-      }
-      if (nearX > winX + 2) {
-        ctx.strokeStyle = '#3a4a5e'; ctx.lineWidth = 5;
-        ctx.beginPath(); ctx.moveTo(winX, floorY); ctx.lineTo(nearX, floorY); ctx.stroke();
-      }
+      if (farX > nearX) { ctx.strokeStyle = '#e58e19'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(nearX, floorY); ctx.lineTo(farX, floorY); ctx.stroke(); }
+      if (nearX > winX + 2) { ctx.strokeStyle = '#3a4a5e'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(winX, floorY); ctx.lineTo(nearX, floorY); ctx.stroke(); }
     }
 
-    const ws = Math.min(state.winSill, state.winTop - 0.2);
-    const wt = Math.min(state.winTop, H - 0.05);
+    const ws = Math.min(state.winSill, state.winTop - 0.2), wt = Math.min(state.winTop, H - 0.05);
     ctx.strokeStyle = '#2c3542'; ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(winX, floorY); ctx.lineTo(backX, floorY); ctx.lineTo(backX, ceilY);
     ctx.lineTo(winX, ceilY); ctx.lineTo(winX, floorY - wt * scale);
-    ctx.moveTo(winX, floorY - ws * scale); ctx.lineTo(winX, floorY);
-    ctx.stroke();
-
+    ctx.moveTo(winX, floorY - ws * scale); ctx.lineTo(winX, floorY); ctx.stroke();
     ctx.strokeStyle = '#3b82b8'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(winX, floorY - ws * scale); ctx.lineTo(winX, floorY - wt * scale); ctx.stroke();
+    if (ov > 0.05) { ctx.fillStyle = '#9aa3af'; ctx.fillRect(winX - ov * scale, floorY - wt * scale - 5, ov * scale, 6); }
 
-    if (ov > 0.05) {
-      ctx.fillStyle = '#9aa3af';
-      ctx.fillRect(winX - ov * scale, floorY - wt * scale - 5, ov * scale, 6);
-    }
-
-    // Room section key dimensions!
     drawDim2D(ctx, backX + 12, floorY, backX + 12, ceilY, `高${H.toFixed(1)}m`, '#3c4b5c', w, h);
     drawDim2D(ctx, winX - 18, floorY - ws * scale, winX - 18, floorY - wt * scale, `窗${(wt - ws).toFixed(1)}m`, '#2f6699', w, h);
 
-    if (ev.maxDepth > 0.1 && farX > winX + 12) {
+    if (liv.maxDepth > 0.1 && farX > winX + 12) {
       if (nearX - winX > 36) {
-        drawDim2D(ctx, winX, floorY + 16, nearX, floorY + 16, `阴影${Math.min(D, ev.sillShadowDepth).toFixed(1)}m`, '#3a4a5e', w, h);
-        drawDim2D(ctx, nearX, floorY + 16, farX, floorY + 16, `日照至${ev.maxDepth.toFixed(1)}m`, '#c26c05', w, h);
+        drawDim2D(ctx, winX, floorY + 16, nearX, floorY + 16, `阴影${Math.min(D, liv.sillShadowDepth).toFixed(1)}m`, '#3a4a5e', w, h);
+        drawDim2D(ctx, nearX, floorY + 16, farX, floorY + 16, `日照至${liv.maxDepth.toFixed(1)}m`, '#c26c05', w, h);
       } else {
-        drawDim2D(ctx, winX, floorY + 16, farX, floorY + 16, `阳光进深 ${ev.maxDepth.toFixed(1)}m (总深${D.toFixed(1)}m)`, '#c26c05', w, h);
+        drawDim2D(ctx, winX, floorY + 16, farX, floorY + 16, `阳光进深 ${liv.maxDepth.toFixed(1)}m (总深${D.toFixed(1)}m)`, '#c26c05', w, h);
       }
     } else {
-      drawDim2D(ctx, winX, floorY + 16, backX, floorY + 16, `房间总进深 ${D.toFixed(1)}m`, '#3c4b5c', w, h);
+      drawDim2D(ctx, winX, floorY + 16, backX, floorY + 16, `总进深 ${D.toFixed(1)}m`, '#3c4b5c', w, h);
     }
-
     ctx.restore();
   }
 
@@ -2197,8 +2168,7 @@
   function drawChart(ev) {
     const canvas = document.getElementById('canvasChart');
     const { ctx, w, h } = setupCanvas(canvas);
-    ctx.fillStyle = '#fcfbf8';
-    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#fcfbf8'; ctx.fillRect(0, 0, w, h);
 
     const padL = 42, padR = 20, padT = 24, padB = 30;
     const cw = w - padL - padR, ch = h - padT - padB;
@@ -2211,8 +2181,7 @@
     ctx.strokeStyle = '#ebe7de'; ctx.lineWidth = 1;
     ctx.font = '11px -apple-system, sans-serif'; ctx.fillStyle = '#7b8594'; ctx.textAlign = 'right';
     for (let i = 0; i <= 4; i++) {
-      const val = (maxY * i) / 4;
-      const y = yOf(val);
+      const val = (maxY * i) / 4, y = yOf(val);
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + cw, y); ctx.stroke();
       ctx.fillText(`${val.toFixed(1)}m`, padL - 6, y + 4);
     }
@@ -2222,180 +2191,136 @@
       const x = xOf(hr * 60);
       ctx.strokeStyle = '#efeae0';
       ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ch); ctx.stroke();
-      ctx.fillStyle = '#7b8594';
-      ctx.fillText(`${String(hr).padStart(2, '0')}:00`, x, h - 10);
+      ctx.fillStyle = '#7b8594'; ctx.fillText(`${String(hr).padStart(2, '0')}:00`, x, h - 10);
     }
 
     const barW = (4 / (maxM - minM)) * cw + 0.8;
     for (const s of dailySamples) {
       if (s.shedExtra) {
-        ctx.fillStyle = 'rgba(196, 60, 60, 0.18)';
+        ctx.fillStyle = s.shedExtraLiv ? 'rgba(196, 60, 60, 0.24)' : 'rgba(196, 60, 60, 0.11)';
         ctx.fillRect(xOf(s.m) - barW / 2, padT, barW, ch);
       }
     }
 
     if (dailySamples.length) {
       if (state.frontEnabled && state.shedEnabled) {
-        ctx.save();
-        ctx.setLineDash([4, 3]);
-        ctx.beginPath();
-        dailySamples.forEach((s, i) => {
-          const x = xOf(s.m), y = yOf(s.noShedDepth);
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        });
-        ctx.strokeStyle = 'rgba(93, 115, 138, 0.72)'; ctx.lineWidth = 1.6; ctx.stroke();
-        ctx.restore();
+        ctx.save(); ctx.setLineDash([4, 3]); ctx.beginPath();
+        dailySamples.forEach((s, i) => { const x = xOf(s.m), y = yOf(s.noShedDepth); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.strokeStyle = 'rgba(93, 115, 138, 0.72)'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.restore();
       }
-
-      ctx.beginPath();
-      ctx.moveTo(xOf(dailySamples[0].m), yOf(0));
+      ctx.beginPath(); ctx.moveTo(xOf(dailySamples[0].m), yOf(0));
       for (const s of dailySamples) ctx.lineTo(xOf(s.m), yOf(s.maxDepth));
-      ctx.lineTo(xOf(dailySamples[dailySamples.length - 1].m), yOf(0));
-      ctx.closePath();
+      ctx.lineTo(xOf(dailySamples[dailySamples.length - 1].m), yOf(0)); ctx.closePath();
       const grad = ctx.createLinearGradient(0, padT, 0, padT + ch);
-      grad.addColorStop(0, 'rgba(245, 185, 58, 0.56)');
-      grad.addColorStop(1, 'rgba(245, 185, 58, 0.08)');
+      grad.addColorStop(0, 'rgba(245, 185, 58, 0.56)'); grad.addColorStop(1, 'rgba(245, 185, 58, 0.08)');
       ctx.fillStyle = grad; ctx.fill();
 
       ctx.beginPath();
-      dailySamples.forEach((s, i) => {
-        const x = xOf(s.m), y = yOf(s.maxDepth);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      });
+      dailySamples.forEach((s, i) => { const x = xOf(s.m), y = yOf(s.maxDepth); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
       ctx.strokeStyle = '#e58e19'; ctx.lineWidth = 2.2; ctx.stroke();
     }
 
-    const curX = xOf(state.minutes);
+    const curX = xOf(state.minutes), curY = yOf(ev.living.maxDepth);
     ctx.strokeStyle = '#1c222b'; ctx.lineWidth = 1.8;
     ctx.beginPath(); ctx.moveTo(curX, padT - 4); ctx.lineTo(curX, padT + ch); ctx.stroke();
-    const curY = yOf(ev.maxDepth);
     ctx.beginPath(); ctx.arc(curX, curY, 5, 0, Math.PI * 2);
-    ctx.fillStyle = '#e58e19'; ctx.fill();
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#e58e19'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
 
     ctx.font = '11px -apple-system, sans-serif'; ctx.textAlign = 'left';
-    ctx.fillStyle = '#a85e06'; ctx.fillText('━ 实际光照进深 (m)', padL + 8, padT + 12);
+    ctx.fillStyle = '#a85e06'; ctx.fillText('━ 横厅光照进深 (m)', padL + 8, padT + 12);
     if (state.frontEnabled && state.shedEnabled) {
-      ctx.fillStyle = '#5d738a'; ctx.fillText('┄ 无铁皮间时进深', padL + 132, padT + 12);
-      ctx.fillStyle = '#c43c3c'; ctx.fillText('█ 铁皮间额外遮挡时段', padL + 248, padT + 12);
+      ctx.fillStyle = '#5d738a'; ctx.fillText('┄ 无铁皮盒时进深', padL + 132, padT + 12);
+      ctx.fillStyle = '#c43c3c'; ctx.fillText('█ 铁皮盒遮挡(任一房)', padL + 246, padT + 12);
     }
 
     document.getElementById('chartSummary').textContent =
-      `最大进深 ${dailyStats.maxDepthAllDay.toFixed(1)}m · 有效直射 ${dailyStats.anySunHours.toFixed(1)}h` +
-      (state.frontEnabled && state.shedEnabled ? ` · 铁皮间额外遮挡 ${dailyStats.shedExtraMins} 分钟` : '');
+      `横厅最大进深 ${dailyStats.maxDepthAllDay.toFixed(1)}m · 沙发直射 ${dailyStats.sofaSunHours.toFixed(1)}h · 电视墙有光 ${dailyStats.tvGlareHours.toFixed(1)}h`;
   }
 
   // ===================== UI UPDATES =====================
   function updateUI(ev) {
+    const liv = ev.living;
+    const livW = liv.bay.x1 - liv.bay.x0;
+    const bedW = ev.bays[0].x1 - ev.bays[0].x0;
+
+    // KPI 1
     const depthEl = document.getElementById('kpiDepth');
     const depthSub = document.getElementById('kpiDepthSub');
     const depthBadge = document.getElementById('kpiDepthBadge');
-    if (ev.windowPolys.length > 0) {
-      depthEl.textContent = `${ev.maxDepth.toFixed(2)} m`;
-      const pct = (ev.floorArea / (state.roomW * state.roomD) * 100).toFixed(0);
-      const wallOnly = ev.floorArea < 0.01 && (ev.leftPolys.length > 0 || ev.rightPolys.length > 0 || ev.backPolys.length > 0);
-      depthSub.textContent = wallOnly
-        ? `光线斜射照至侧墙/北墙 · 地面无直射光斑`
-        : `近窗阴影 ${Math.min(state.roomD, ev.sillShadowDepth).toFixed(2)}m · 地面光斑 ${ev.floorArea.toFixed(1)}㎡ (${pct}%)`;
-      depthBadge.textContent = ev.hitsBackWall ? '直达北墙' : (wallOnly ? '照至侧墙' : '直射中');
+    if (liv.windowPolys.length > 0) {
+      depthEl.textContent = `${liv.maxDepth.toFixed(2)} m`;
+      const pct = (liv.floorArea / (livW * state.roomD) * 100).toFixed(0);
+      depthSub.textContent = `近窗阴影 ${Math.min(state.roomD, liv.sillShadowDepth).toFixed(2)}m · 横厅光斑 ${liv.floorArea.toFixed(1)}㎡ (${pct}%)`;
+      depthBadge.textContent = liv.hitsBackWall ? '直达北墙' : (ev.sofaLit ? '照到沙发' : '直射中');
       depthBadge.className = 'badge badge-sun';
     } else {
       depthEl.textContent = '0.00 m';
-      if (!ev.sunAboveHorizon) {
-        depthBadge.textContent = '日落后/前'; depthBadge.className = 'badge badge-bad';
-        depthSub.textContent = '当前太阳位于地平线以下';
-      } else if (!ev.sunFacingWindow) {
-        depthBadge.textContent = '背阳时段'; depthBadge.className = 'badge badge-warn';
-        depthSub.textContent = '太阳位于窗户所在墙面后侧';
-      } else if (ev.shedExtraBlock) {
-        depthBadge.textContent = '铁皮间遮挡'; depthBadge.className = 'badge badge-bad';
-        depthSub.textContent = '铁皮储物间完全挡住了当前光线';
-      } else if (ev.frontBlockedRatio > 0.98) {
-        depthBadge.textContent = '南房遮挡'; depthBadge.className = 'badge badge-bad';
-        depthSub.textContent = '南侧建筑主体完全挡住了当前光线';
-      } else {
-        depthBadge.textContent = '挑檐遮挡'; depthBadge.className = 'badge badge-warn';
-        depthSub.textContent = '太阳高度角较高，被屋檐挡住';
-      }
+      depthBadge.textContent = !ev.sunAboveHorizon ? '日落后/前' : (!ev.sunFacingWindow ? '背阳时段' : '南房遮挡');
+      depthBadge.className = 'badge badge-bad';
+      depthSub.textContent = !ev.sunAboveHorizon ? '当前太阳位于地平线以下' : '当前无阳光直射入横厅';
     }
 
+    // KPI 2
     const sun = ev.sun;
-    document.getElementById('kpiSunAngle').textContent =
-      sun.altDeg > 0 ? `${sun.altDeg.toFixed(1)}° / ${sun.azDeg.toFixed(0)}°` : '地平线下';
-    document.getElementById('kpiSolarNoon').textContent =
-      `正午 ${fmtTime(dailyStats.events.solarNoon)} (${dailyStats.events.maxAlt.toFixed(1)}°)`;
-    document.getElementById('kpiSunSub').textContent =
-      `真太阳时 ${fmtTime(sun.tst)} · ${azLabel(sun.azDeg)} · 日出 ${fmtTime(dailyStats.events.sunrise)} / 日落 ${fmtTime(dailyStats.events.sunset)}`;
+    document.getElementById('kpiSunAngle').textContent = sun.altDeg > 0 ? `${sun.altDeg.toFixed(1)}° / ${sun.azDeg.toFixed(0)}°` : '地平线下';
+    document.getElementById('kpiSolarNoon').textContent = `正午 ${fmtTime(dailyStats.events.solarNoon)} (${dailyStats.events.maxAlt.toFixed(1)}°)`;
+    document.getElementById('kpiSunSub').textContent = `真太阳时 ${fmtTime(sun.tst)} · ${azLabel(sun.azDeg)} · 日出 ${fmtTime(dailyStats.events.sunrise)} / 日落 ${fmtTime(dailyStats.events.sunset)}`;
 
-    document.getElementById('kpiDailyHours').textContent = `${dailyStats.anySunHours.toFixed(1)} 小时`;
-    document.getElementById('kpiDailySub').textContent =
-      `0.9m高度满窗 ${dailyStats.gbCenterHours.toFixed(1)}h · 当日最大进深 ${dailyStats.maxDepthAllDay.toFixed(1)}m`;
+    // KPI 3
+    document.getElementById('kpiDailyHours').textContent = `${dailyStats.livSunHours.toFixed(1)} 小时`;
+    document.getElementById('kpiDailySub').textContent = `沙发直射 ${dailyStats.sofaSunHours.toFixed(1)}h · 西墙电视反光 ${dailyStats.tvGlareHours.toFixed(1)}h`;
     const gbBadge = document.getElementById('kpiGbBadge');
-    if (dailyStats.gbCenterHours >= 2.0) {
-      gbBadge.textContent = '优于国标 (≥2h)'; gbBadge.className = 'badge badge-ok';
-    } else if (dailyStats.gbCenterHours >= 1.0) {
-      gbBadge.textContent = '临界 (1~2h)'; gbBadge.className = 'badge badge-warn';
-    } else {
-      gbBadge.textContent = '低区偏暗 (<1h)'; gbBadge.className = 'badge badge-bad';
-    }
+    if (dailyStats.livGbHours >= 2.0) { gbBadge.textContent = '优于国标 (≥2h)'; gbBadge.className = 'badge badge-ok'; }
+    else if (dailyStats.livGbHours >= 1.0) { gbBadge.textContent = '临界 (1~2h)'; gbBadge.className = 'badge badge-warn'; }
+    else { gbBadge.textContent = '满窗偏少 (<1h)'; gbBadge.className = 'badge badge-bad'; }
 
+    // KPI 4: Per-bay shed impact (West / Living / East!)
     const shedEl = document.getElementById('kpiShedImpact');
     const blkBadge = document.getElementById('kpiBlockBadge');
     const blkSub = document.getElementById('kpiBlockSub');
-    if (!state.frontEnabled) {
-      shedEl.textContent = '无南侧遮挡';
-      blkBadge.textContent = '已关闭'; blkBadge.className = 'badge badge-ok';
-      blkSub.textContent = '可在右侧开启南侧建筑与屋顶铁皮储物间';
+    if (!state.frontEnabled || !state.shedEnabled) {
+      shedEl.textContent = state.frontEnabled ? `仅南房阴影 ${Math.max(0, ev.roofShadowZ).toFixed(2)}m` : '无南侧遮挡';
+      blkBadge.textContent = state.frontEnabled ? '无铁皮盒' : '已关闭';
+      blkBadge.className = 'badge badge-ok';
+      blkSub.textContent = '可开启铁皮盒对比三间房的分间遮挡时长';
     } else {
-      const roofZ = Math.max(0, ev.roofShadowZ);
-      const shedZ = state.shedEnabled ? Math.max(0, ev.shedShadowZ) : 0;
-      if (!state.shedEnabled) {
-        shedEl.textContent = `南房阴影高 ${roofZ.toFixed(2)}m`;
-        blkBadge.textContent = '无铁皮间'; blkBadge.className = 'badge badge-ok';
-        blkSub.textContent = `当前窗面遮挡 ${Math.round(ev.frontBlockedRatio * 100)}% · 仅受 ${state.frontHeight.toFixed(1)}m 南房影响`;
-      } else if (ev.shedExtraBlock) {
-        shedEl.textContent = `铁皮间正在额外遮挡`;
-        blkBadge.textContent = `多遮 ${Math.round(ev.shedExtraBlockedRatio * 100)}% 窗面`;
-        blkBadge.className = 'badge badge-bad';
-        blkSub.textContent = `今日累计额外影响 ${dailyStats.shedExtraMins} 分钟 · 南房阴影 ${roofZ.toFixed(2)}m / 铁皮间 ${shedZ.toFixed(2)}m`;
-      } else if (dailyStats.shedExtraMins > 0) {
-        shedEl.textContent = `今日影响 ${dailyStats.shedExtraMins} 分钟`;
-        blkBadge.textContent = ev.shedShadowHitsWinX ? '正被南房挡住' : '当前阴影偏离本窗';
-        blkBadge.className = 'badge badge-warn';
-        blkSub.textContent = `当前南房阴影高 ${roofZ.toFixed(2)}m · 铁皮间临界仰角 ${dailyStats.shedCritAngle.toFixed(1)}°`;
+      const [wM, lM, eM] = dailyStats.shedBayMins;
+      if (dailyStats.shedAnyMins === 0) {
+        shedEl.textContent = '三间房全天 0 遮挡';
+        blkBadge.textContent = '完全无额外影响'; blkBadge.className = 'badge badge-ok';
       } else {
-        shedEl.textContent = `全天 0 额外遮挡!`;
-        blkBadge.textContent = '完全不影响本窗'; blkBadge.className = 'badge badge-ok';
-        blkSub.textContent = `正午被3.5m南房掩盖，早晚因宽度仅${state.shedWidth.toFixed(1)}m阴影偏出本窗`;
+        shedEl.textContent = ev.anyShedExtraBlock ? '当前正在遮挡' : `全天共影响 ${dailyStats.shedAnyMins}分`;
+        blkBadge.textContent = ev.anyShedExtraBlock ? '⚠️ 铁皮盒遮挡中' : `临界角 ${dailyStats.shedCritAngle.toFixed(1)}°`;
+        blkBadge.className = ev.anyShedExtraBlock ? 'badge badge-bad' : 'badge badge-warn';
       }
+      blkSub.textContent = `西卧 ${wM}分 · 横厅 ${lM}分 · 东卧 ${eM}分 (临界仰角 ${dailyStats.shedCritAngle.toFixed(1)}°)`;
     }
 
     document.getElementById('timeDisplay').textContent = fmtTime(state.minutes);
-    const solarTermMap = {
-      '12-21': '冬至', '12-22': '冬至', '01-05': '小寒', '01-06': '小寒',
-      '01-20': '大寒', '11-07': '立冬', '02-04': '立春', '03-20': '春分', '06-21': '夏至'
-    };
+    const solarTermMap = { '12-21':'冬至','12-22':'冬至','01-05':'小寒','01-06':'小寒','01-20':'大寒','11-07':'立冬','02-04':'立春','03-20':'春分','06-21':'夏至' };
     const termName = solarTermMap[state.date.slice(5)] ? ` · ${solarTermMap[state.date.slice(5)]}` : '';
-    document.getElementById('timeMeta').textContent =
-      `北京时间 (${state.date}${termName}) · 太阳${azLabel(sun.azDeg)} ${sun.azDeg.toFixed(0)}° · 剖面角 ${ev.profileAltDeg.toFixed(1)}°`;
+    document.getElementById('timeMeta').textContent = `北京时间 (${state.date}${termName}) · 太阳${azLabel(sun.azDeg)} ${sun.azDeg.toFixed(0)}° · 剖面角 ${ev.profileAltDeg.toFixed(1)}°`;
 
-    const ewText = state.shedOffset === 0 ? '0.0 m (正南正对)' : (state.shedOffset > 0 ? `偏东 +${state.shedOffset.toFixed(1)} m` : `偏西 ${state.shedOffset.toFixed(1)} m`);
+    const ewText = state.shedOffset === 0 ? '0.0 m (正中)' : (state.shedOffset > 0 ? `偏东 +${state.shedOffset.toFixed(1)} m` : `偏西 ${state.shedOffset.toFixed(1)} m`);
     document.getElementById('valQuickShedOffset').textContent = ewText;
     document.getElementById('valShedOffset').textContent = ewText;
 
+    const fW = getEffFrontWidth(state);
     document.getElementById('valFrontDist').textContent = `${state.frontDist.toFixed(1)} m`;
     document.getElementById('valFrontHeight').textContent = `${state.frontHeight.toFixed(1)} m`;
-    document.getElementById('valFrontWidth').textContent = `${state.frontWidth} m`;
+    document.getElementById('valFrontWidth').textContent = `${fW.toFixed(1)} m${state.sameWidth ? ' (同北房)' : ''}`;
+    document.getElementById('frontWidthWrap').style.opacity = state.sameWidth ? '0.5' : '1';
+    document.getElementById('inpFrontWidth').disabled = state.sameWidth;
+
     document.getElementById('valShedHeight').textContent = `${state.shedHeight.toFixed(1)} m (总高 ${(state.frontHeight + state.shedHeight).toFixed(1)}m)`;
     document.getElementById('valShedSetback').textContent = `${state.shedSetback.toFixed(1)} m (距本房 ${(state.frontDist + state.shedSetback).toFixed(1)}m)`;
     document.getElementById('valShedWidth').textContent = `${state.shedWidth.toFixed(1)} m`;
     document.getElementById('valShedDepth').textContent = `${state.shedDepth.toFixed(1)} m`;
-    document.getElementById('valMyFloor').textContent = `${state.myFloor} 层 (底高 ${((state.myFloor - 1) * state.storyH).toFixed(1)}m)`;
     document.getElementById('valFacing').textContent = `${state.facing}° (${facingLabel(state.facing)})`;
-    document.getElementById('valRoomW').textContent = `${state.roomW.toFixed(1)} m`;
+    document.getElementById('valHouseW').textContent = `${state.houseW.toFixed(1)} m`;
+    document.getElementById('valLivingW').textContent = `${livW.toFixed(1)} m (左右卧各 ${bedW.toFixed(1)}m)`;
     document.getElementById('valRoomD').textContent = `${state.roomD.toFixed(1)} m`;
     document.getElementById('valRoomH').textContent = `${state.roomH.toFixed(2)} m`;
-    document.getElementById('valWinW').textContent = `${Math.min(state.winW, state.roomW - 0.1).toFixed(1)} m`;
     document.getElementById('valWinSill').textContent = state.winSill <= 0.15 ? `${state.winSill.toFixed(2)} m (大落地窗)` : `${state.winSill.toFixed(2)} m`;
     document.getElementById('valWinTop').textContent = `${Math.min(state.winTop, state.roomH - 0.05).toFixed(2)} m`;
     document.getElementById('valOverhang').textContent = `${state.overhang.toFixed(2)} m`;
@@ -2405,30 +2330,24 @@
     document.getElementById('frontControls').style.opacity = state.frontEnabled ? '1' : '0.45';
     document.getElementById('shedControls').style.opacity = state.shedEnabled ? '1' : '0.42';
 
+    const [wM, lM, eM] = dailyStats.shedBayMins;
     document.getElementById('physicsNote').innerHTML =
-      `<strong>3D 窄体块遮挡原理解析：</strong><br/>` +
-      `铁皮间尺寸 <strong>宽 ${state.shedWidth.toFixed(1)}m × 深 ${state.shedDepth.toFixed(1)}m × 高 ${state.shedHeight.toFixed(1)}m</strong>，退台 ${state.shedSetback.toFixed(1)}m（临界仰角 <strong>${dailyStats.shedCritAngle.toFixed(1)}°</strong>）。<br/>` +
-      `• <strong>正午附近</strong>：太阳高度角高，南房 ${state.frontHeight.toFixed(1)}m 檐口已掩盖铁皮间；<br/>` +
-      `• <strong>早晚低角度</strong>：太阳方位角偏向东南/西南 30°–45°，${state.shedWidth.toFixed(1)}m 宽铁皮间阴影会向西/东斜射 <strong>7–14m</strong>。<br/>` +
-      `👉 当前东西位置（${ewText}）今日额外遮挡 <strong>${dailyStats.shedExtraMins} 分钟</strong>。`;
+      `<strong>三开间采光与铁皮盒位置分析：</strong><br/>` +
+      `• <strong>中间横厅 (沙发南北纵放·朝西看电视)</strong>：上午太阳从东南斜射，阳光会直接照在<strong>西侧电视墙</strong>上（今日约 <strong>${dailyStats.tvGlareHours.toFixed(1)}h</strong> 需注意反光）；正午至下午阳光铺满南北沙发区（今日直射 <strong>${dailyStats.sofaSunHours.toFixed(1)}h</strong>）。<br/>` +
+      `• <strong>屋顶 2×4m 铁皮盒 (${ewText})</strong>：冬至日对三间房额外遮挡分别为 <strong>西卧 ${wM}分钟 / 横厅 ${lM}分钟 / 东卧 ${eM}分钟</strong>。`;
 
-    document.querySelectorAll('[data-date]').forEach(el => {
-      el.classList.toggle('active', el.dataset.date.slice(5) === state.date.slice(5));
-    });
-    document.querySelectorAll('[data-angle]').forEach(el => {
-      el.classList.toggle('active', Number(el.dataset.angle) === state.facing);
-    });
-    document.querySelectorAll('[data-ew]').forEach(el => {
-      el.classList.toggle('active', Math.abs(Number(el.dataset.ew) - state.shedOffset) < 0.01);
-    });
+    document.querySelectorAll('[data-date]').forEach(el => el.classList.toggle('active', el.dataset.date.slice(5) === state.date.slice(5)));
+    document.querySelectorAll('[data-angle]').forEach(el => el.classList.toggle('active', Number(el.dataset.angle) === state.facing));
+    document.querySelectorAll('[data-ew]').forEach(el => el.classList.toggle('active', Math.abs(Number(el.dataset.ew) - state.shedOffset) < 0.01));
   }
 
   function syncInputsFromState() {
     document.getElementById('timeSlider').value = Math.round(state.minutes);
     document.getElementById('chkFront').checked = state.frontEnabled;
+    document.getElementById('chkSameWidth').checked = state.sameWidth;
     document.getElementById('inpFrontDist').value = state.frontDist;
     document.getElementById('inpFrontHeight').value = state.frontHeight;
-    document.getElementById('inpFrontWidth').value = state.frontWidth;
+    document.getElementById('inpFrontWidth').value = getEffFrontWidth(state);
     document.getElementById('chkShed').checked = state.shedEnabled;
     document.getElementById('inpShedHeight').value = state.shedHeight;
     document.getElementById('inpShedSetback').value = state.shedSetback;
@@ -2436,23 +2355,22 @@
     document.getElementById('inpShedDepth').value = state.shedDepth;
     document.getElementById('inpShedOffset').value = state.shedOffset;
     document.getElementById('inpQuickShedOffset').value = state.shedOffset;
-    document.getElementById('inpMyFloor').value = state.myFloor;
     document.getElementById('inpFacing').value = state.facing;
-    document.getElementById('inpRoomW').value = state.roomW;
+    document.getElementById('inpHouseW').value = state.houseW;
+    document.getElementById('inpLivingW').value = state.livingW;
     document.getElementById('inpRoomD').value = state.roomD;
     document.getElementById('inpRoomH').value = state.roomH;
-    document.getElementById('inpWinW').value = state.winW;
     document.getElementById('inpWinSill').value = state.winSill;
     document.getElementById('inpWinTop').value = state.winTop;
     document.getElementById('inpOverhang').value = state.overhang;
     document.getElementById('inpDate').value = state.date;
     document.getElementById('btnToggleDims').textContent = `尺寸标注: ${state.showDims ? '开' : '关'}`;
-    document.getElementById('btnToggleExt').textContent = `南房/铁皮间: ${state.showExt ? '开' : '关'}`;
+    document.getElementById('btnToggleExt').textContent = `南房/铁皮盒: ${state.showExt ? '开' : '关'}`;
     document.getElementById('btnToggleBeams').textContent = `光线体积: ${state.showBeams ? '开' : '关'}`;
-    document.getElementById('btnToggleFurn').textContent = `参考家具: ${state.showFurn ? '开' : '关'}`;
+    document.getElementById('btnToggleFurn').textContent = `家具(沙发/电视/床): ${state.showFurn ? '开' : '关'}`;
     document.getElementById('btnToggleHeat').textContent = `热力: ${state.showHeat ? '开' : '关'}`;
-    document.getElementById('btnPlanMode').textContent = state.planMode === 'room' ? '切换: 室内+东西标尺' : '切换: 1:1总平面(含影)';
-    const modeNames = { both: '组合双剖面', site: '楼栋遮挡剖面', room: '室内进深剖面' };
+    document.getElementById('btnPlanMode').textContent = state.planMode === 'room' ? '切换: 三开间+东西标尺' : '切换: 1:1总平面(含影)';
+    const modeNames = { both: '组合双剖面', site: '楼栋遮挡剖面', room: '横厅进深剖面' };
     document.getElementById('btnSectionMode').textContent = `切换: ${modeNames[state.sectionMode]}`;
   }
 
@@ -2468,8 +2386,8 @@
 
   // ===================== URL HASH SHARING & OFFLINE DOWNLOAD =====================
   const HASH_KEYS = [
-    'date','minutes','lat','lon','facing','roomW','roomD','roomH','winW','winSill','winTop','overhang',
-    'myFloor','frontEnabled','frontDist','frontHeight','frontWidth','shedEnabled','shedHeight','shedSetback','shedWidth','shedDepth','shedOffset'
+    'date','minutes','lat','lon','facing','houseW','livingW','roomD','roomH','winSill','winTop','overhang',
+    'frontEnabled','sameWidth','frontDist','frontHeight','frontWidth','shedEnabled','shedHeight','shedSetback','shedWidth','shedDepth','shedOffset'
   ];
 
   function encodeStateHash() {
@@ -2489,23 +2407,19 @@
     try {
       const p = new URLSearchParams(hash);
       if (p.has('date') && /^\d{4}-\d{2}-\d{2}$/.test(p.get('date'))) state.date = p.get('date');
-      for (const bk of ['frontEnabled', 'shedEnabled']) {
+      for (const bk of ['frontEnabled', 'sameWidth', 'shedEnabled']) {
         if (p.has(bk)) state[bk] = p.get(bk) !== '0';
       }
       for (const k of HASH_KEYS) {
-        if (k === 'date' || k === 'frontEnabled' || k === 'shedEnabled') continue;
-        if (p.has(k)) {
-          const n = Number(p.get(k));
-          if (!isNaN(n)) state[k] = n;
-        }
+        if (k === 'date' || k === 'frontEnabled' || k === 'sameWidth' || k === 'shedEnabled') continue;
+        if (p.has(k)) { const n = Number(p.get(k)); if (!isNaN(n)) state[k] = n; }
       }
     } catch (_) {}
   }
 
   function showToast(msg) {
     const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
+    t.textContent = msg; t.classList.add('show');
     clearTimeout(showToast._timer);
     showToast._timer = setTimeout(() => t.classList.remove('show'), 2600);
   }
@@ -2513,25 +2427,18 @@
   document.getElementById('btnShare').addEventListener('click', async () => {
     try { history.replaceState(null, '', encodeStateHash()); } catch (_) {}
     const url = location.href;
-    try {
-      await navigator.clipboard.writeText(url);
-      showToast('已复制带当前参数的分享链接！');
-    } catch (_) {
-      prompt('复制以下链接分享给好友：', url);
-    }
+    try { await navigator.clipboard.writeText(url); showToast('已复制带当前参数的分享链接！'); }
+    catch (_) { prompt('复制以下链接分享给好友：', url); }
   });
 
   document.getElementById('btnDownload').addEventListener('click', () => {
     let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    const baked = JSON.stringify(state, null, 2);
-    html = html.replace(/const DEFAULT_STATE = \{[\s\S]*?\};/, `const DEFAULT_STATE = ${baked};`);
+    html = html.replace(/const DEFAULT_STATE = \{[\s\S]*?\};/, `const DEFAULT_STATE = ${JSON.stringify(state, null, 2)};`);
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `beijing-winter-sunlight-${state.date}.html`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(a.href), 1500);
     showToast('已生成带当前参数的离线单文件 HTML，可直接发送给任何人离线打开');
   });
@@ -2539,11 +2446,7 @@
   // ===================== INTERACTIONS =====================
   const bindRange = (id, key, parser = parseFloat, extra = null) => {
     const el = document.getElementById(id);
-    el.addEventListener('input', () => {
-      state[key] = parser(el.value);
-      if (extra) extra();
-      renderAll();
-    });
+    el.addEventListener('input', () => { state[key] = parser(el.value); if (extra) extra(); renderAll(); });
   };
 
   bindRange('timeSlider', 'minutes', parseFloat);
@@ -2555,7 +2458,6 @@
   bindRange('inpShedWidth', 'shedWidth', parseFloat);
   bindRange('inpShedDepth', 'shedDepth', parseFloat);
 
-  // Synced East-West shed sliders (both top quick bar & sidebar!)
   const setShedOffset = val => {
     state.shedOffset = parseFloat(val);
     document.getElementById('inpShedOffset').value = state.shedOffset;
@@ -2564,16 +2466,23 @@
   };
   document.getElementById('inpShedOffset').addEventListener('input', e => setShedOffset(e.target.value));
   document.getElementById('inpQuickShedOffset').addEventListener('input', e => setShedOffset(e.target.value));
-  document.querySelectorAll('[data-ew]').forEach(btn => {
-    btn.addEventListener('click', () => setShedOffset(btn.dataset.ew));
-  });
+  document.querySelectorAll('[data-ew]').forEach(btn => btn.addEventListener('click', () => setShedOffset(btn.dataset.ew)));
 
-  bindRange('inpMyFloor', 'myFloor', parseInt);
   bindRange('inpFacing', 'facing', parseInt);
-  bindRange('inpRoomW', 'roomW', parseFloat, () => {
-    if (state.winW > state.roomW - 0.1) {
-      state.winW = Number((state.roomW - 0.1).toFixed(1));
-      document.getElementById('inpWinW').value = state.winW;
+  bindRange('inpHouseW', 'houseW', parseFloat, () => {
+    if (state.livingW > state.houseW - 4.4) {
+      state.livingW = Number(Math.max(3.2, state.houseW - 4.4).toFixed(1));
+      document.getElementById('inpLivingW').value = state.livingW;
+    }
+    if (state.sameWidth) {
+      state.frontWidth = state.houseW;
+      document.getElementById('inpFrontWidth').value = state.frontWidth;
+    }
+  });
+  bindRange('inpLivingW', 'livingW', parseFloat, () => {
+    if (state.livingW > state.houseW - 4.4) {
+      state.livingW = Number(Math.max(3.2, state.houseW - 4.4).toFixed(1));
+      document.getElementById('inpLivingW').value = state.livingW;
     }
   });
   bindRange('inpRoomD', 'roomD', parseFloat);
@@ -2583,7 +2492,6 @@
       document.getElementById('inpWinTop').value = state.winTop;
     }
   });
-  bindRange('inpWinW', 'winW', parseFloat);
   bindRange('inpWinSill', 'winSill', parseFloat, () => {
     if (state.winSill > state.winTop - 0.25) {
       state.winTop = Math.min(state.roomH - 0.05, Number((state.winSill + 0.25).toFixed(2)));
@@ -2599,102 +2507,67 @@
   bindRange('inpOverhang', 'overhang', parseFloat);
 
   document.getElementById('chkFront').addEventListener('change', e => { state.frontEnabled = e.target.checked; renderAll(); });
+  document.getElementById('chkSameWidth').addEventListener('change', e => {
+    state.sameWidth = e.target.checked;
+    if (state.sameWidth) { state.frontWidth = state.houseW; document.getElementById('inpFrontWidth').value = state.houseW; }
+    renderAll();
+  });
   document.getElementById('chkShed').addEventListener('change', e => { state.shedEnabled = e.target.checked; renderAll(); });
   document.getElementById('btnCompareShed').addEventListener('click', () => {
-    state.frontEnabled = true;
-    state.shedEnabled = !state.shedEnabled;
-    syncInputsFromState();
-    renderAll();
-    showToast(state.shedEnabled ? `已开启屋顶铁皮间 (${state.shedWidth}×${state.shedDepth}×${state.shedHeight}m)` : '已隐藏铁皮储物间 (对照状态)');
+    state.frontEnabled = true; state.shedEnabled = !state.shedEnabled;
+    syncInputsFromState(); renderAll();
+    showToast(state.shedEnabled ? `已开启屋顶铁皮盒 (${state.shedWidth}×${state.shedDepth}×${state.shedHeight}m)` : '已隐藏铁皮盒 (对照状态)');
   });
 
   document.getElementById('inpDate').addEventListener('change', e => { if (e.target.value) { state.date = e.target.value; renderAll(); } });
   document.getElementById('selDistrict').addEventListener('change', e => {
-    const [la, lo] = e.target.value.split(',').map(Number);
-    state.lat = la; state.lon = lo; renderAll();
+    const [la, lo] = e.target.value.split(',').map(Number); state.lat = la; state.lon = lo; renderAll();
   });
 
   document.querySelectorAll('[data-preset]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const p = PRESETS[btn.dataset.preset];
-      if (!p) return;
+      const p = PRESETS[btn.dataset.preset]; if (!p) return;
       Object.assign(state, p);
       document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      syncInputsFromState();
-      renderAll();
+      btn.classList.add('active'); syncInputsFromState(); renderAll();
     });
   });
-
-  document.querySelectorAll('[data-date]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.date = btn.dataset.date;
-      document.getElementById('inpDate').value = state.date;
-      renderAll();
-    });
-  });
-
-  document.querySelectorAll('[data-angle]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.facing = Number(btn.dataset.angle);
-      document.getElementById('inpFacing').value = state.facing;
-      renderAll();
-    });
-  });
+  document.querySelectorAll('[data-date]').forEach(btn => btn.addEventListener('click', () => { state.date = btn.dataset.date; document.getElementById('inpDate').value = state.date; renderAll(); }));
+  document.querySelectorAll('[data-angle]').forEach(btn => btn.addEventListener('click', () => { state.facing = Number(btn.dataset.angle); document.getElementById('inpFacing').value = state.facing; renderAll(); }));
 
   document.getElementById('btnToggleDims').addEventListener('click', () => { state.showDims = !state.showDims; syncInputsFromState(); renderAll(); });
   document.getElementById('btnToggleExt').addEventListener('click', () => { state.showExt = !state.showExt; syncInputsFromState(); renderAll(); });
   document.getElementById('btnToggleBeams').addEventListener('click', () => { state.showBeams = !state.showBeams; syncInputsFromState(); renderAll(); });
   document.getElementById('btnToggleFurn').addEventListener('click', () => { state.showFurn = !state.showFurn; syncInputsFromState(); renderAll(); });
   document.getElementById('btnToggleHeat').addEventListener('click', () => { state.showHeat = !state.showHeat; syncInputsFromState(); renderAll(); });
-  document.getElementById('btnPlanMode').addEventListener('click', () => {
-    state.planMode = state.planMode === 'room' ? 'site' : 'room';
-    syncInputsFromState(); renderAll();
-  });
+  document.getElementById('btnPlanMode').addEventListener('click', () => { state.planMode = state.planMode === 'room' ? 'site' : 'room'; syncInputsFromState(); renderAll(); });
   document.getElementById('btnSectionMode').addEventListener('click', () => {
-    const order = ['both', 'site', 'room'];
-    state.sectionMode = order[(order.indexOf(state.sectionMode) + 1) % order.length];
+    const order = ['both', 'site', 'room']; state.sectionMode = order[(order.indexOf(state.sectionMode) + 1) % order.length];
     syncInputsFromState(); renderAll();
   });
-  document.getElementById('btnResetCam').addEventListener('click', () => {
-    cam = { yaw: -38 * DEG, pitch: 28 * DEG, zoom: 1.0 }; renderAll();
-  });
+  document.getElementById('btnResetCam').addEventListener('click', () => { cam = { yaw: -32 * DEG, pitch: 28 * DEG, zoom: 1.0 }; renderAll(); });
   document.getElementById('btnNoon').addEventListener('click', () => {
-    ensureDailyData();
-    state.minutes = Math.round(dailyStats.events.solarNoon);
-    document.getElementById('timeSlider').value = state.minutes;
-    renderAll();
+    ensureDailyData(); state.minutes = Math.round(dailyStats.events.solarNoon);
+    document.getElementById('timeSlider').value = state.minutes; renderAll();
   });
 
   const btnPlay = document.getElementById('btnPlay');
   btnPlay.addEventListener('click', () => {
-    playing = !playing;
-    btnPlay.textContent = playing ? '⏸ 暂停播放' : '▶ 播放全天光影';
-    if (playing) {
-      if (state.minutes >= 1100 || state.minutes < 360) state.minutes = 420;
-      lastFrameTs = performance.now();
-      requestAnimationFrame(tickPlay);
-    }
+    playing = !playing; btnPlay.textContent = playing ? '⏸ 暂停播放' : '▶ 播放全天光影';
+    if (playing) { if (state.minutes >= 1100 || state.minutes < 360) state.minutes = 420; lastFrameTs = performance.now(); requestAnimationFrame(tickPlay); }
   });
-
   function tickPlay(ts) {
     if (!playing) return;
-    const dt = Math.min(0.1, (ts - lastFrameTs) / 1000);
-    lastFrameTs = ts;
+    const dt = Math.min(0.1, (ts - lastFrameTs) / 1000); lastFrameTs = ts;
     const spd = parseFloat(document.getElementById('playSpeed').value) || 2.5;
-    state.minutes += dt * 42 * spd;
-    if (state.minutes > 1080) state.minutes = 420;
+    state.minutes += dt * 42 * spd; if (state.minutes > 1080) state.minutes = 420;
     document.getElementById('timeSlider').value = Math.round(state.minutes);
-    renderAll();
-    requestAnimationFrame(tickPlay);
+    renderAll(); requestAnimationFrame(tickPlay);
   }
 
   const c3d = document.getElementById('canvas3d');
   let drag3d = null;
-  c3d.addEventListener('pointerdown', e => {
-    c3d.setPointerCapture(e.pointerId);
-    drag3d = { x: e.clientX, y: e.clientY, yaw: cam.yaw, pitch: cam.pitch };
-  });
+  c3d.addEventListener('pointerdown', e => { c3d.setPointerCapture(e.pointerId); drag3d = { x: e.clientX, y: e.clientY, yaw: cam.yaw, pitch: cam.pitch }; });
   c3d.addEventListener('pointermove', e => {
     if (!drag3d) return;
     cam.yaw = drag3d.yaw - (e.clientX - drag3d.x) * 0.008;
@@ -2702,11 +2575,7 @@
     renderAll();
   });
   c3d.addEventListener('pointerup', () => { drag3d = null; });
-  c3d.addEventListener('wheel', e => {
-    e.preventDefault();
-    cam.zoom = Math.max(0.5, Math.min(2.2, cam.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
-    renderAll();
-  }, { passive: false });
+  c3d.addEventListener('wheel', e => { e.preventDefault(); cam.zoom = Math.max(0.5, Math.min(2.2, cam.zoom * (e.deltaY > 0 ? 0.92 : 1.08))); renderAll(); }, { passive: false });
 
   const cPlan = document.getElementById('canvasPlan');
   const planTip = document.getElementById('planTip');
@@ -2717,16 +2586,17 @@
     const { ox, oy, scale, W, D } = planTransform;
     const rx = (mx - ox) / scale, ry = D - (my - oy) / scale;
     if (rx >= 0 && rx <= W && ry >= 0 && ry <= D) {
-      const { G, data } = floorHeatGrid;
-      const ix = Math.min(G - 1, Math.max(0, Math.floor((rx / W) * G)));
-      const iy = Math.min(G - 1, Math.max(0, Math.floor((ry / D) * G)));
+      const { GX, GY, data } = floorHeatGrid;
+      const ix = Math.min(GX - 1, Math.max(0, Math.floor((rx / W) * GX)));
+      const iy = Math.min(GY - 1, Math.max(0, Math.floor((ry / D) * GY)));
+      const worldX = rx - W / 2;
+      const bays = getBays(state);
+      const roomName = worldX < bays[0].x1 ? '西卧室' : (worldX > bays[2].x0 ? '东卧室' : '中间横厅');
       planTip.style.display = 'block';
-      planTip.style.left = Math.min(rect.width - 150, Math.max(8, mx + 12)) + 'px';
+      planTip.style.left = Math.min(rect.width - 170, Math.max(8, mx + 12)) + 'px';
       planTip.style.top = Math.max(8, my - 34) + 'px';
-      planTip.textContent = `距窗 ${ry.toFixed(1)}m · 全天直射 ${data[iy * G + ix].toFixed(1)} 小时`;
-    } else {
-      planTip.style.display = 'none';
-    }
+      planTip.textContent = `${roomName} 距窗 ${ry.toFixed(1)}m · 全天直射 ${data[iy * GX + ix].toFixed(1)}h`;
+    } else planTip.style.display = 'none';
   });
   cPlan.addEventListener('pointerleave', () => { planTip.style.display = 'none'; });
 
@@ -2737,8 +2607,7 @@
     const rect = cChart.getBoundingClientRect();
     const t = Math.max(0, Math.min(1, (e.clientX - rect.left - chartBounds.padL) / chartBounds.cw));
     state.minutes = Math.round(chartBounds.minM + t * (chartBounds.maxM - chartBounds.minM));
-    document.getElementById('timeSlider').value = state.minutes;
-    renderAll();
+    document.getElementById('timeSlider').value = state.minutes; renderAll();
   }
   cChart.addEventListener('pointerdown', e => { dragChart = true; cChart.setPointerCapture(e.pointerId); scrubChart(e); });
   cChart.addEventListener('pointermove', e => { if (dragChart) scrubChart(e); });
