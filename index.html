@@ -1001,12 +1001,22 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { ctx, w, h };
   }
+  let placedTags = [];
+  function resetTags() { placedTags = []; }
   function drawTag(ctx, x, y, text, color = '#1b2129', bg = 'rgba(255,255,255,0.92)', border = 'rgba(27,33,41,0.16)', w = 9999, h = 9999) {
     ctx.save();
     ctx.font = '600 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
     const tw = ctx.measureText(text).width + 10, th = 17;
-    const cx = Math.max(tw / 2 + 6, Math.min(w - tw / 2 - 6, x));
-    const cy = Math.max(th / 2 + 5, Math.min(h - th / 2 - 5, y));
+    let cx = Math.max(tw / 2 + 6, Math.min(w - tw / 2 - 6, x));
+    let cy = Math.max(th / 2 + 5, Math.min(h - th / 2 - 5, y));
+    // Auto-nudge vertically if overlapping a previously drawn tag
+    for (let tries = 0; tries < 5; tries++) {
+      const hit = placedTags.find(r => Math.abs(cx - r.cx) < (tw + r.tw) * 0.5 + 3 && Math.abs(cy - r.cy) < (th + r.th) * 0.5 + 2);
+      if (!hit) break;
+      const dir = (cy <= hit.cy) ? -1 : 1;
+      cy = Math.max(th / 2 + 5, Math.min(h - th / 2 - 5, hit.cy + dir * (th + 4)));
+    }
+    placedTags.push({ cx, cy, tw, th });
     ctx.fillStyle = bg; ctx.strokeStyle = border; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.roundRect(cx - tw / 2, cy - th / 2, tw, th, 4); ctx.fill(); ctx.stroke();
     ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1093,6 +1103,7 @@
   }
 
   function draw3D(ev) {
+    resetTags();
     const canvas = document.getElementById('canvas3d');
     const { ctx, w, h } = setupCanvas(canvas);
     const W = getHouseTotalW(state), D = state.roomD, H = state.roomH, halfW = W / 2;
@@ -1141,8 +1152,29 @@
     const drawExteriorSouth = () => {
       if (!showExt) return;
       const bx0 = -fWidth / 2, bx1 = fWidth / 2, bH = state.frontHeight;
-      // Clean courtyard pad
-      fillPoly3D([[bx0, 0, -0.01], [bx1, 0, -0.01], [bx1, byNorth, -0.01], [bx0, byNorth, -0.01]], 'rgba(224,220,210,0.48)', 'rgba(170,164,150,0.4)', 1);
+      // Clean courtyard & surrounding yard pad (extended E/W and past north house sides so spilled shadows are clearly visible!)
+      const gPadX = 4.0;
+      const gMinX = Math.min(-halfW, bx0) - gPadX, gMaxX = Math.max(halfW, bx1) + gPadX;
+      fillPoly3D([[gMinX, D, -0.018], [gMaxX, D, -0.018], [gMaxX, bySouth, -0.018], [gMinX, bySouth, -0.018]], 'rgba(228,224,215,0.34)', 'rgba(182,176,162,0.28)', 1);
+      fillPoly3D([[bx0, 0, -0.01], [bx1, 0, -0.01], [bx1, byNorth, -0.01], [bx0, byNorth, -0.01]], 'rgba(220,216,206,0.52)', 'rgba(166,160,146,0.45)', 1);
+
+      // Compute South Building's own ground shadow hull on z=0
+      let roofGroundHull = null;
+      if (isDay && ev.sz > 0.015) {
+        const rPts = [];
+        for (const vx of [bx0, bx1]) for (const vy of [bySouth, byNorth]) {
+          const t = bH / ev.sz;
+          rPts.push([vx, vy], [vx - t * ev.sx, vy - t * ev.sy]);
+        }
+        roofGroundHull = convexHullCCW(rPts);
+        // Clip south building shadow to visible yard outside both houses
+        const northHouseRect = [[-halfW, 0], [halfW, 0], [halfW, D], [-halfW, D]];
+        let rYard = clipPolygonRect(roofGroundHull, gMinX, gMaxX, byNorth, D);
+        const rYardPolys = rYard.length >= 3 ? subtractConvexPoly([rYard], northHouseRect) : [];
+        for (const rp of rYardPolys) {
+          fillPoly3D(rp.map(p => [p[0], p[1], 0.002]), 'rgba(43,59,78,0.16)', 'rgba(224,138,24,0.4)', 1);
+        }
+      }
 
       // South Building (clean minimalist neutral gray)
       drawBox3D(bx0, bx1, bySouth, byNorth, 0, bH, 'rgba(214,211,204,0.62)', 'rgba(192,188,180,0.52)', 'rgba(200,196,188,0.54)', 'rgba(110,118,128,0.5)');
@@ -1152,58 +1184,155 @@
         const syNorth = byNorth - state.shedSetback, sySouth = syNorth - state.shedDepth;
         const szTop = bH + state.shedHeight;
 
-        // Cast shed shadow on south roof
-        if (isDay && ev.sz > 0.02) {
-          const sPts = [];
+        // 1) Cast shed shadow on SOUTH ROOF (z = bH)
+        let shedSpillsOffRoof = false;
+        if (isDay && ev.sz > 0.015) {
+          const sRoofPts = [];
           for (const vx of [sx0, sx1]) for (const vy of [sySouth, syNorth]) {
             const t = state.shedHeight / ev.sz;
-            sPts.push([vx, vy], [vx - t * ev.sx, vy - t * ev.sy]);
+            const px = vx - t * ev.sx, py = vy - t * ev.sy;
+            sRoofPts.push([vx, vy], [px, py]);
+            if (py > byNorth + 0.03 || px < bx0 - 0.03 || px > bx1 + 0.03) shedSpillsOffRoof = true;
           }
-          const cl = clipPolygonRect(convexHullCCW(sPts), bx0, bx1, bySouth, byNorth);
-          if (cl.length >= 3) fillPoly3D(cl.map(p => [p[0], p[1], bH + 0.02]), 'rgba(43,59,78,0.24)', null);
+          const roofHull = convexHullCCW(sRoofPts);
+          const clRoof = clipPolygonRect(roofHull, bx0, bx1, bySouth, byNorth);
+          if (clRoof.length >= 3) {
+            fillPoly3D(clRoof.map(p => [p[0], p[1], bH + 0.025]), 'rgba(186,46,46,0.28)', 'rgba(186,46,46,0.72)', 1.2);
+          }
+
+          // 2) Cast shed shadow SPILLING OFF ROOF onto COURTYARD & SIDE YARD GROUND (z = 0)!
+          //    Compute full ground projection of the shed, exclude south building & north house footprints,
+          //    and draw BOTH the portion inside the courtyard (dashed/lighter where overlapped by south house shadow)
+          //    AND the extra spilled portion beyond the south house shadow (vivid crimson)!
+          const sGroundPts = [];
+          for (const vx of [sx0, sx1]) for (const vy of [sySouth, syNorth]) {
+            const tBot = bH / ev.sz, tTop = szTop / ev.sz;
+            sGroundPts.push([vx - tBot * ev.sx, vy - tBot * ev.sy], [vx - tTop * ev.sx, vy - tTop * ev.sy]);
+          }
+          const shedGroundHull = convexHullCCW(sGroundPts);
+          const groundVis = clipPolygonRect(shedGroundHull, gMinX, gMaxX, bySouth, D);
+          if (groundVis.length >= 3 && shedSpillsOffRoof) {
+            const southHouseRect = [[bx0, bySouth], [bx1, bySouth], [bx1, byNorth], [bx0, byNorth]];
+            const northHouseRect = [[-halfW, 0], [halfW, 0], [halfW, D], [-halfW, D]];
+            // Remove building footprints so ground shadow only renders on open yard/courtyard ground
+            let openGround = subtractConvexPoly([groundVis], southHouseRect);
+            openGround = subtractConvexPoly(openGround, northHouseRect);
+            // Draw soft continuous shed shadow on open yard (so you ALWAYS see the full shadow path off the roof!)
+            for (const gp of openGround) {
+              fillPoly3D(gp.map(p => [p[0], p[1], 0.005]), 'rgba(214,48,49,0.22)', 'rgba(214,48,49,0.68)', 1.2);
+            }
+            // Highlight the EXTRA shadow beyond south building shadow even more vividly!
+            if (roofGroundHull) {
+              const extraGround = subtractConvexPoly(openGround, roofGroundHull);
+              for (const ep of extraGround) {
+                fillPoly3D(ep.map(p => [p[0], p[1], 0.008]), 'rgba(214,48,49,0.34)', '#d63031', 1.5);
+              }
+            }
+          }
         }
 
         // Distinctive Steel-Blue Tin Shed Box
         drawBox3D(sx0, sx1, sySouth, syNorth, bH, szTop, 'rgba(92,118,144,0.88)', 'rgba(68,92,116,0.84)', 'rgba(78,104,128,0.86)', '#263a4f');
 
-        // === Key Solar Grazing Rays from Tin Shed Top ===
+        // === Physically Accurate Solar Grazing Rays from Tin Shed Top ===
         if (isDay && ev.sz > 0.01 && ev.sy < -0.01) {
-          const traceRay = (vx, vy, vz) => {
-            const tG = vz / ev.sz, tW = (-vy) / (-ev.sy), t = Math.min(tG, tW);
-            return { hit: [vx - t * ev.sx, vy - t * ev.sy, Math.max(0, vz - t * ev.sz)], hitWall: tW <= tG };
+          const traceShedTopRay = (vx, vy, vz) => {
+            // 1) Check if ray hits the south roof plane z = bH inside [bx0, bx1] x [bySouth, byNorth]
+            const tRoof = (vz - bH) / ev.sz;
+            const rx = vx - tRoof * ev.sx, ry = vy - tRoof * ev.sy;
+            if (rx >= bx0 && rx <= bx1 && ry >= bySouth && ry <= byNorth) {
+              return { hit: [rx, ry, bH], mode: 'roof', distToEdge: byNorth - ry };
+            }
+            // 2) Ray CLEARS the south roof! Check if it hits North House South Facade (y=0, x in [-halfW, halfW], z in [0, H])
+            const tG = vz / ev.sz;
+            const tW = (-vy) / (-ev.sy);
+            const wx = vx - tW * ev.sx, wz = vz - tW * ev.sz;
+            if (tW <= tG && wx >= -halfW && wx <= halfW && wz >= 0 && wz <= H) {
+              return { hit: [wx, 0, wz], mode: 'wall' };
+            }
+            // 3) Otherwise ray passes beside/over North House onto yard ground — clamp nicely to visible yard box!
+            let tMax = tG;
+            if (ev.sx < -1e-4) tMax = Math.min(tMax, (vx - gMaxX) / ev.sx); // moving +x
+            if (ev.sx >  1e-4) tMax = Math.min(tMax, (vx - gMinX) / ev.sx); // moving -x
+            tMax = Math.min(tMax, (vy - D) / ev.sy); // moving +y (ev.sy < 0)
+            const hx = vx - tMax * ev.sx, hy = vy - tMax * ev.sy, hz = Math.max(0, vz - tMax * ev.sz);
+            return { hit: [hx, hy, hz], mode: tMax < tG - 0.05 ? 'past' : 'ground' };
           };
-          const rayCol = ev.anyShedExtraBlock ? '#d63031' : '#e05a2b';
-          const origins = [[sx0, syNorth, szTop], [sx1, syNorth, szTop], [state.shedOffset, syNorth, szTop]];
+
+          const rayCol = ev.anyShedExtraBlock ? '#d63031' : (shedSpillsOffRoof ? '#d9483b' : '#c95d42');
+          const origins = [
+            [sx0, syNorth, szTop],
+            [sx1, syNorth, szTop],
+            [state.shedOffset, syNorth, szTop]
+          ];
+          const midHits = [];
           origins.forEach((o, i) => {
             const isMid = i === 2;
-            const skyPt = [o[0] + ev.sx * 2.4, o[1] + ev.sy * 2.4, o[2] + ev.sz * 2.4];
-            const res = traceRay(...o);
+            const skyPt = [o[0] + ev.sx * 2.0, o[1] + ev.sy * 2.0, o[2] + ev.sz * 2.0];
+            const res = traceShedTopRay(...o);
+            midHits.push({ o, res });
             line3D(skyPt, o, 'rgba(245,185,58,0.75)', isMid ? 1.8 : 1.1, [4, 3]);
-            line3D(o, res.hit, rayCol, isMid ? 2.5 : 1.3, isMid ? null : [4, 3]);
+            line3D(o, res.hit, rayCol, isMid ? 2.4 : 1.4, isMid ? null : [4, 3]);
             const pH = project(...res.hit);
             ctx.save();
             ctx.beginPath(); ctx.arc(pH.x, pH.y, isMid ? 4.2 : 2.6, 0, Math.PI * 2);
             ctx.fillStyle = rayCol; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
             ctx.restore();
             if (isMid && state.showDims) {
-              const pMid = project((o[0] + res.hit[0]) * 0.5, (o[1] + res.hit[1]) * 0.5, (o[2] + res.hit[2]) * 0.5);
-              drawTag(ctx, pMid.x, pMid.y - 12, res.hitWall ? `铁皮顶射线→南墙${res.hit[2].toFixed(2)}m` : `铁皮顶射线→落院`, '#b52424', 'rgba(255,245,245,0.94)', '#d63031', w, h);
+              // Place label near landing end so it never collides with the shed box label!
+              const lblPt = [o[0] * 0.35 + res.hit[0] * 0.65, o[1] * 0.35 + res.hit[1] * 0.65, o[2] * 0.35 + res.hit[2] * 0.65];
+              const pLbl = project(...lblPt);
+              let lbl = '';
+              if (res.mode === 'roof') lbl = `影停屋顶(距北沿${res.distToEdge.toFixed(1)}m)`;
+              else if (res.mode === 'wall') lbl = `出屋顶→打北墙${res.hit[2].toFixed(2)}m`;
+              else lbl = res.hit[0] > halfW ? `出屋顶→偏东落院外` : (res.hit[0] < -halfW ? `出屋顶→偏西落院外` : `出屋顶→落院内`);
+              drawTag(ctx, pLbl.x, pLbl.y - 10, lbl, '#b52424', 'rgba(255,245,245,0.95)', '#d63031', w, h);
             }
           });
-          // South Roof Edge comparison ray (dashed gold)
-          const roofRes = traceRay(state.shedOffset, byNorth, bH);
-          line3D([state.shedOffset, byNorth, bH], roofRes.hit, '#e58e19', 1.6, [4, 4]);
+
+          // Translucent 3D shadow volume ribbon pouring off the roof edge across the courtyard!
+          // Connects the shed top silhouette rays AND the roof-edge exit line down to their landing/exit points!
+          if (shedSpillsOffRoof) {
+            // Top shadow sheet (between west-top and east-top rays)
+            fillPoly3D([midHits[0].o, midHits[1].o, midHits[1].res.hit, midHits[0].res.hit], 'rgba(214,48,49,0.16)', 'rgba(214,48,49,0.45)', 1);
+            // Also project the shed's south-west / south-east trailing top corners so the FULL 3D shadow silhouette width is visible!
+            const trailCorner = ev.sx < 0 ? [sx0, sySouth, szTop] : [sx1, sySouth, szTop];
+            const trailRes = traceShedTopRay(...trailCorner);
+            const frontCorner = ev.sx < 0 ? midHits[0] : midHits[1];
+            line3D(trailCorner, trailRes.hit, rayCol, 1.2, [4, 3]);
+            fillPoly3D([trailCorner, frontCorner.o, frontCorner.res.hit, trailRes.hit], 'rgba(214,48,49,0.13)', 'rgba(214,48,49,0.35)', 0.9);
+            // Vertical drop shadow projection on courtyard ground directly under the spilled ribbon so depth is unmistakable
+            const dropPts = [
+              [midHits[0].res.hit[0], midHits[0].res.hit[1], 0.01],
+              [midHits[1].res.hit[0], midHits[1].res.hit[1], 0.01],
+              [trailRes.hit[0], trailRes.hit[1], 0.01]
+            ];
+            if (midHits[0].res.mode !== 'roof' || midHits[1].res.mode !== 'roof') {
+              // Draw crisp dashed drop-lines to ground at landing points if elevated in mid-air
+              for (const hitPt of [midHits[0].res.hit, midHits[1].res.hit, trailRes.hit]) {
+                if (hitPt[2] > 0.15) {
+                  line3D(hitPt, [hitPt[0], hitPt[1], 0], 'rgba(214,48,49,0.45)', 1, [2, 2]);
+                }
+              }
+            }
+          }
+
+          // South Roof North Edge reference ray (dashed gold)
+          const tG_r = bH / ev.sz, tW_r = (-byNorth) / (-ev.sy), tR = Math.min(tG_r, tW_r);
+          const roofHit = [state.shedOffset - tR * ev.sx, byNorth - tR * ev.sy, Math.max(0, bH - tR * ev.sz)];
+          line3D([state.shedOffset, byNorth, bH], roofHit, '#e58e19', 1.5, [4, 4]);
         }
 
         if (state.showDims) {
-          const pShed = project(state.shedOffset, (syNorth + sySouth) / 2, szTop + 0.45);
-          drawTag(ctx, pShed.x, pShed.y, `铁皮盒 ${state.shedWidth.toFixed(1)}×${state.shedDepth.toFixed(1)}×${state.shedHeight.toFixed(1)}m (退${state.shedSetback.toFixed(1)}m)`, '#1f364d', 'rgba(238,243,247,0.95)', '#46617a', w, h);
+          const pShed = project(state.shedOffset, sySouth, szTop + 0.5);
+          drawTag(ctx, pShed.x, pShed.y, `铁皮盒 ${state.shedWidth.toFixed(0)}×${state.shedDepth.toFixed(0)}×${state.shedHeight.toFixed(0)}m(退${state.shedSetback.toFixed(0)}m)`, '#1f364d', 'rgba(238,243,247,0.95)', '#46617a', w, h);
         }
       }
 
       if (state.showDims) {
         dim3D([bx1 + 0.35, 0, 0.03], [bx1 + 0.35, byNorth, 0.03], `间距${state.frontDist.toFixed(1)}m`, '#2d6598');
-        dim3D([bx0 - 0.28, byNorth, 0], [bx0 - 0.28, byNorth, bH], `南房${bH.toFixed(1)}m`, '#55606e');
+        // Place south building height dim at south-west corner (open space, never overlaps north house!)
+        dim3D([bx0 - 0.3, bySouth, 0], [bx0 - 0.3, bySouth, bH], `南房${bH.toFixed(1)}m`, '#55606e');
       }
     };
 
@@ -1280,17 +1409,32 @@
       }
     }
 
-    // 6. Floor-to-ceiling South Windows + Red Shed Shadow Highlight on Glass
+    // 6. Floor-to-ceiling South Windows + South Building & Shed Shadows on North House South Facade!
     const ws = Math.min(state.winSill, state.winTop - 0.2), wt = Math.min(state.winTop, H - 0.05);
     const fCol = isDay ? `rgba(225,220,210,${showFrontWall ? 0.85 : 0.32})` : 'rgba(88,96,114,0.4)';
+
+    // Draw South Building's shadow band across our entire North House South Facade (y = 0)
+    if (ev.roofShadowPoly) {
+      const rFacade = clipPolygonRect(ev.roofShadowPoly, -halfW, halfW, 0, H);
+      if (rFacade.length >= 3) {
+        fillPoly3D(rFacade.map(p => [p[0], -0.012, p[1]]), 'rgba(43,59,78,0.16)', 'rgba(224,138,24,0.55)', 1.2);
+      }
+    }
+    // Draw Tin Shed's shadow that SPILLS ABOVE / BEYOND the South Building's shadow on our South Facade!
+    if (ev.shedShadowPoly) {
+      const sFacade = clipPolygonRect(ev.shedShadowPoly, -halfW, halfW, 0, H);
+      if (sFacade.length >= 3) {
+        const sExtra = ev.roofShadowPoly ? subtractConvexPoly([sFacade], ev.roofShadowPoly) : [sFacade];
+        for (const poly of sExtra) {
+          fillPoly3D(poly.map(p => [p[0], -0.02, p[1]]), 'rgba(214,48,49,0.36)', '#d63031', 1.6);
+        }
+      }
+    }
+
     for (const b of bays) {
       if (b.wx0 > b.x0) fillPoly3D([[b.x0,0,0],[b.wx0,0,0],[b.wx0,0,H],[b.x0,0,H]], fCol, 'rgba(130,124,112,0.5)', 0.9);
       if (b.wx1 < b.x1) fillPoly3D([[b.wx1,0,0],[b.x1,0,0],[b.x1,0,H],[b.wx1,0,H]], fCol, 'rgba(130,124,112,0.5)', 0.9);
       if (wt < H) fillPoly3D([[b.wx0,0,wt],[b.wx1,0,wt],[b.wx1,0,H],[b.wx0,0,H]], fCol, 'rgba(130,124,112,0.5)', 0.9);
-      if (ev.shedShadowPoly && ev.anyShedExtraBlock) {
-        const sWin = clipPolygonRect(ev.shedShadowPoly, b.wx0, b.wx1, ws, wt);
-        if (sWin.length >= 3) fillPoly3D(sWin.map(p => [p[0], -0.015, p[1]]), 'rgba(214,48,49,0.34)', '#d63031', 1.4);
-      }
       fillPoly3D([[b.wx0,0,ws],[b.wx1,0,ws],[b.wx1,0,wt],[b.wx0,0,wt]], 'rgba(160,210,245,0.13)', '#4c7093', 1.6);
     }
     line3D([-halfW,0,H],[halfW,0,H],'rgba(140,134,122,0.4)',1);
@@ -1300,7 +1444,7 @@
 
     // Minimal, non-cluttered 3D Dimensions (only the key ones!)
     if (state.showDims) {
-      dim3D([-halfW, D, H + 0.25], [halfW, D, H + 0.25], `南北同宽 ${W.toFixed(1)}m (西卧${state.westW.toFixed(1)}+厅${state.livingW.toFixed(1)}+东卧${state.eastW.toFixed(1)}+4墙)`, '#3c4b5c');
+      dim3D([-halfW, D, H + 0.25], [halfW, D, H + 0.25], `宽${W.toFixed(1)}m (${state.westW.toFixed(1)}+${state.livingW.toFixed(1)}+${state.eastW.toFixed(1)})`, '#3c4b5c');
       if (ev.living.maxDepth > 0.1) {
         dim3D([halfW + 0.35, 0, 0.04], [halfW + 0.35, ev.living.maxDepth, 0.04], `进深${ev.living.maxDepth.toFixed(1)}m`, '#c26a12');
       }
@@ -1314,6 +1458,7 @@
 
   // ===================== 2. SINGLE CONTINUOUS 1:1 CROSS-SECTION (SUPER CLEAR!) =====================
   function drawSection(ev) {
+    resetTags();
     const canvas = document.getElementById('canvasSection');
     const { ctx, w, h } = setupCanvas(canvas);
     ctx.fillStyle = '#fbfaf7'; ctx.fillRect(0, 0, w, h);
@@ -1459,6 +1604,7 @@
   let planTransform = null;
 
   function drawPlan(ev) {
+    resetTags();
     const canvas = document.getElementById('canvasPlan');
     const { ctx, w, h } = setupCanvas(canvas);
     ctx.fillStyle = '#fbfaf7'; ctx.fillRect(0, 0, w, h);
@@ -1479,27 +1625,63 @@
     const oy = pad + (h - pad * 2 - (maxY - minY) * scale) / 2;
     const toPx = (x, y) => [ox + (x - minX) * scale, oy + (maxY - y) * scale];
 
-    // South Building + Shed + Real Cast Shadow!
+    // South Building + Shed + Real Roof & Spilled-Over Ground Shadow!
     if (state.frontEnabled) {
       const [fx0, fyN] = toPx(-fW / 2, byNorth), [fx1, fyS] = toPx(fW / 2, bySouth);
+      // South building ground shadow in courtyard
+      let roofGHull = null;
+      if (ev.sun.altDeg > 1 && ev.sz > 0.015) {
+        const rPts = [];
+        for (const vx of [-fW / 2, fW / 2]) for (const vy of [bySouth, byNorth]) {
+          const t = state.frontHeight / ev.sz;
+          rPts.push([vx, vy], [vx - t * ev.sx, vy - t * ev.sy]);
+        }
+        roofGHull = convexHullCCW(rPts);
+        const rClip = clipPolygonRect(roofGHull, minX, maxX, byNorth, 0);
+        if (rClip.length >= 3) {
+          ctx.beginPath();
+          rClip.forEach((p, i) => { const [px, py] = toPx(p[0], p[1]); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(43,59,78,0.16)'; ctx.fill();
+        }
+      }
+
       ctx.fillStyle = '#e5e2da'; ctx.strokeStyle = '#8b95a3'; ctx.lineWidth = 1.4;
       ctx.fillRect(fx0, fyN, fx1 - fx0, fyS - fyN); ctx.strokeRect(fx0, fyN, fx1 - fx0, fyS - fyN);
 
       if (state.shedEnabled) {
         const syN = byNorth - state.shedSetback, syS = syN - state.shedDepth;
         const sx0 = state.shedOffset - state.shedWidth / 2, sx1 = state.shedOffset + state.shedWidth / 2;
-        if (ev.sun.altDeg > 1 && ev.sz > 0.02) {
-          const sPts = [];
+        if (ev.sun.altDeg > 1 && ev.sz > 0.015) {
+          // Part A: Shadow on south roof (z = frontHeight)
+          const rPts = [];
           for (const vx of [sx0, sx1]) for (const vy of [syS, syN]) {
-            const t = (state.frontHeight + state.shedHeight) / ev.sz;
-            sPts.push([vx, vy], [vx - t * ev.sx, vy - t * ev.sy]);
+            const t = state.shedHeight / ev.sz;
+            rPts.push([vx, vy], [vx - t * ev.sx, vy - t * ev.sy]);
           }
-          const hull = convexHullCCW(sPts);
-          ctx.beginPath();
-          hull.forEach((p, i) => { const [px, py] = toPx(p[0], p[1]); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
-          ctx.closePath();
-          ctx.fillStyle = 'rgba(214,48,49,0.22)'; ctx.fill();
-          ctx.strokeStyle = 'rgba(214,48,49,0.6)'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+          const roofShad = clipPolygonRect(convexHullCCW(rPts), -fW / 2, fW / 2, bySouth, byNorth);
+          if (roofShad.length >= 3) {
+            ctx.beginPath();
+            roofShad.forEach((p, i) => { const [px, py] = toPx(p[0], p[1]); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(186,46,46,0.26)'; ctx.fill();
+            ctx.strokeStyle = 'rgba(186,46,46,0.65)'; ctx.lineWidth = 1; ctx.stroke();
+          }
+          // Part B: Shadow spilling off roof onto courtyard/ground (z = 0, minus south building shadow!)
+          const gPts = [];
+          for (const vx of [sx0, sx1]) for (const vy of [syS, syN]) {
+            const tB = state.frontHeight / ev.sz, tT = (state.frontHeight + state.shedHeight) / ev.sz;
+            gPts.push([vx - tB * ev.sx, vy - tB * ev.sy], [vx - tT * ev.sx, vy - tT * ev.sy]);
+          }
+          const gVis = clipPolygonRect(convexHullCCW(gPts), minX, maxX, bySouth, 0);
+          const spilled = (gVis.length >= 3 && roofGHull) ? subtractConvexPoly([gVis], roofGHull) : (gVis.length >= 3 ? [gVis] : []);
+          for (const sp of spilled) {
+            ctx.beginPath();
+            sp.forEach((p, i) => { const [px, py] = toPx(p[0], p[1]); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(214,48,49,0.34)'; ctx.fill();
+            ctx.strokeStyle = '#d63031'; ctx.lineWidth = 1.3; ctx.stroke();
+          }
         }
         const [px0, pyN] = toPx(sx0, syN), [px1, pyS] = toPx(sx1, syS);
         ctx.fillStyle = '#536e8a'; ctx.strokeStyle = '#243a50'; ctx.lineWidth = 1.6;
